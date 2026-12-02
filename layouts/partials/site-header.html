@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="wrapper site-header-inner">
+    <a class="site-title" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>Ariel Elkin</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      {{ range hugo.Data.navigation }}
+        <a href="{{ .url }}"{{ if eq $.Params.nav_section .section }} class="is-current"{{ end }}{{ if eq $.RelPermalink .url }} aria-current="page"{{ end }}>{{ .title }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

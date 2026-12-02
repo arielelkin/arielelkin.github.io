@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if or .IsHome .Params.legacy }}{{ .Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  {{ partial "site-header.html" . }}
+  {{ partial "analytics.html" . }}
+  <main class="page-content{{ if not .Params.legacy }} directory{{ end }}">
+    <div class="wrapper">
+      {{ block "main" . }}{{ .Content }}{{ end }}
+    </div>
+  </main>
+  {{ partial "site-footer.html" . }}
+</body>
+</html>

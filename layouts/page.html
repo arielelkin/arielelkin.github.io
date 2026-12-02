@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{ with .Params.collection }}
+    {{ $collection := index (where hugo.Data.projects "id" .) 0 }}
+    <header class="directory-heading">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a></nav>
+      <h1>{{ $collection.title }}</h1>
+      <p>{{ $collection.description }}</p>
+    </header>
+
+    <ul class="directory-list">
+      {{ range $collection.projects }}
+        <li>
+          <h2><a href="{{ .url }}">{{ .title }}</a></h2>
+          <p>{{ .description }}</p>
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ .Content }}
+  {{ end }}
+{{ end }}

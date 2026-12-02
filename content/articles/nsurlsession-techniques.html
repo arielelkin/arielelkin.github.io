@@ -1,0 +1,262 @@
+---
+title: "NSURLSession Techniques"
+description: ""
+url: "/articles/nsurlsession-techniques.html"
+nav_section: "writing"
+legacy: true
+---
+<article class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">NSURLSession Techniques</h1>
+  </header>
+
+
+<p><em>First published on March 03, 2014</em><p>
+
+
+  <div class="post-content">
+    <h2 id="introduction">Introduction</h2>
+
+<p>In this article I’ll offer some <code class="language-plaintext highlighter-rouge">NSURLSession</code> techniques to accomplish common networking functionality required in an app:</p>
+
+<ul>
+  <li><strong>Data fetches</strong>: Reading data from a remote URL to memory.</li>
+  <li><strong>File downloads</strong>: Downloading a file from a remote URL and saving it to disk.</li>
+  <li><strong>Background downloads</strong>: Downloading a (large) file from a remote URL and saving it to disk, in the background (i.e. even if your app is closed).</li>
+</ul>
+
+<p>Here’s the code:</p>
+
+<div class="language-objective-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">#import &lt;Foundation/Foundation.h&gt;
+</span>
+<span class="k">@interface</span> <span class="nc">Networker</span> <span class="p">:</span> <span class="nc">NSObject</span>
+
+<span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">fetchContentsOfURL</span><span class="p">:(</span><span class="n">NSURL</span> <span class="o">*</span><span class="p">)</span><span class="nv">url</span>
+                <span class="nf">completion</span><span class="p">:(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSData</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">))</span> <span class="n">completionHandler</span><span class="p">;</span>
+
+<span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">downloadFileAtURL</span><span class="p">:(</span><span class="n">NSURL</span> <span class="o">*</span><span class="p">)</span><span class="nv">url</span>
+               <span class="nf">toLocation</span><span class="p">:(</span><span class="n">NSURL</span> <span class="o">*</span><span class="p">)</span><span class="nv">destinationURL</span>
+               <span class="nf">completion</span><span class="p">:(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">))</span> <span class="n">completionHandler</span><span class="p">;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">Networker</span>
+
+<span class="k">+</span> <span class="p">(</span><span class="n">NSURLSession</span> <span class="o">*</span><span class="p">)</span><span class="n">dataSession</span> <span class="p">{</span>
+    <span class="k">static</span> <span class="n">NSURLSession</span> <span class="o">*</span><span class="n">session</span> <span class="o">=</span> <span class="nb">nil</span><span class="p">;</span>
+    <span class="k">static</span> <span class="n">dispatch_once_t</span> <span class="n">onceToken</span><span class="p">;</span>
+    <span class="n">dispatch_once</span><span class="p">(</span><span class="o">&amp;</span><span class="n">onceToken</span><span class="p">,</span> <span class="o">^</span><span class="p">{</span>
+        <span class="n">session</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSURLSession</span> <span class="nf">sessionWithConfiguration</span><span class="p">:[</span><span class="n">NSURLSessionConfiguration</span> <span class="nf">defaultSessionConfiguration</span><span class="p">]];</span>
+    <span class="p">});</span>
+    <span class="k">return</span> <span class="n">session</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">fetchContentsOfURL</span><span class="p">:(</span><span class="n">NSURL</span> <span class="o">*</span><span class="p">)</span><span class="nv">url</span>
+                <span class="nf">completion</span><span class="p">:(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSData</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">))</span> <span class="n">completionHandler</span> <span class="p">{</span>
+
+    <span class="n">NSURLSessionDataTask</span> <span class="o">*</span><span class="n">dataTask</span> <span class="o">=</span>
+    <span class="p">[[</span><span class="n">self</span> <span class="nf">dataSession</span><span class="p">]</span> <span class="nf">dataTaskWithURL</span><span class="p">:</span><span class="n">url</span>
+                      <span class="nl">completionHandler:</span>
+
+     <span class="o">^</span><span class="p">(</span><span class="n">NSData</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="n">NSURLResponse</span> <span class="o">*</span><span class="n">response</span><span class="p">,</span> <span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+
+         <span class="k">if</span> <span class="p">(</span><span class="n">completionHandler</span> <span class="o">==</span> <span class="nb">nil</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+
+         <span class="k">if</span> <span class="p">(</span><span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+             <span class="n">completionHandler</span><span class="p">(</span><span class="nb">nil</span><span class="p">,</span> <span class="n">error</span><span class="p">);</span>
+             <span class="k">return</span><span class="p">;</span>
+         <span class="p">}</span>
+         <span class="n">completionHandler</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="nb">nil</span><span class="p">);</span>
+     <span class="p">}];</span>
+
+    <span class="p">[</span><span class="n">dataTask</span> <span class="nf">resume</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="k">+</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">downloadFileAtURL</span><span class="p">:(</span><span class="n">NSURL</span> <span class="o">*</span><span class="p">)</span><span class="nv">url</span>
+               <span class="nf">toLocation</span><span class="p">:(</span><span class="n">NSURL</span> <span class="o">*</span><span class="p">)</span><span class="nv">destinationURL</span>
+               <span class="nf">completion</span><span class="p">:(</span><span class="kt">void</span> <span class="p">(</span><span class="o">^</span><span class="p">)(</span><span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">))</span> <span class="n">completionHandler</span> <span class="p">{</span>
+
+    <span class="n">NSURLSessionDownloadTask</span> <span class="o">*</span><span class="n">fileDownloadTask</span> <span class="o">=</span>
+    <span class="p">[[</span><span class="n">self</span> <span class="nf">dataSession</span><span class="p">]</span> <span class="nf">downloadTaskWithRequest</span><span class="p">:[</span><span class="n">NSURLRequest</span> <span class="nf">requestWithURL</span><span class="p">:</span><span class="n">url</span><span class="p">]</span>
+                              <span class="nl">completionHandler:</span>
+
+     <span class="o">^</span><span class="p">(</span><span class="n">NSURL</span> <span class="o">*</span><span class="n">location</span><span class="p">,</span> <span class="n">NSURLResponse</span> <span class="o">*</span><span class="n">response</span><span class="p">,</span> <span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+
+         <span class="k">if</span> <span class="p">(</span><span class="n">completionHandler</span> <span class="o">==</span> <span class="nb">nil</span><span class="p">)</span> <span class="k">return</span><span class="p">;</span>
+
+         <span class="k">if</span> <span class="p">(</span><span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+             <span class="n">completionHandler</span><span class="p">(</span><span class="n">error</span><span class="p">);</span>
+             <span class="k">return</span><span class="p">;</span>
+         <span class="p">}</span>
+
+         <span class="n">NSError</span> <span class="o">*</span><span class="n">fileError</span> <span class="o">=</span> <span class="nb">nil</span><span class="p">;</span>
+         <span class="p">[[</span><span class="n">NSFileManager</span> <span class="nf">defaultManager</span><span class="p">]</span> <span class="nf">removeItemAtURL</span><span class="p">:</span><span class="n">destinationURL</span> <span class="nf">error</span><span class="p">:</span><span class="nb">NULL</span><span class="p">];</span>
+         <span class="p">[[</span><span class="n">NSFileManager</span> <span class="nf">defaultManager</span><span class="p">]</span> <span class="nf">moveItemAtURL</span><span class="p">:</span><span class="n">location</span> <span class="nf">toURL</span><span class="p">:</span><span class="n">destinationURL</span> <span class="n">error</span><span class="o">:&amp;</span><span class="n">fileError</span><span class="p">];</span>
+         <span class="n">completionHandler</span><span class="p">(</span><span class="n">fileError</span><span class="p">);</span>
+     <span class="p">}];</span>
+
+    <span class="p">[</span><span class="n">fileDownloadTask</span> <span class="nf">resume</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="k">@end</span>
+
+</code></pre></div></div>
+
+<h3 id="technique-1-wrap-nsurlsession">Technique 1: Wrap NSURLSession</h3>
+
+<p>You can see that our networking code is inside a <code class="language-plaintext highlighter-rouge">Networker</code> class, isolated from other code, we didn’t shove it inside, say, a <code class="language-plaintext highlighter-rouge">UIViewController</code> subclass.</p>
+
+<p>You’ll probably have more than one class in your app that needs data from the internet, but you don’t want to replicate the same networking code in every single class that downloads or uploads data. What you should do is create a class that <em>wraps</em> <code class="language-plaintext highlighter-rouge">NSURLSession</code>, and whose responsibility is to be a networking hub that manages all your app’s networking needs. This class will in turn be used by classes which require downloading or uploading, without them having to know or worry about <code class="language-plaintext highlighter-rouge">NSURLSession</code>.</p>
+
+<p>This is based on the assumption that all classes that use <code class="language-plaintext highlighter-rouge">Networker</code> are satisfied with an <code class="language-plaintext highlighter-rouge">NSURLSession</code> being configured in a single way. But if we have more complex requirements in which, for example, two different classes using two different remote APIs need to use two different timeout intervals for their requests, you’ll be better off making making a <code class="language-plaintext highlighter-rouge">Networker</code> subclass for each use case, in which you adequately override <code class="language-plaintext highlighter-rouge">dataSession</code>.</p>
+
+<h3 id="technique-2-provide-the-session-via-a-static-singleton-method">Technique 2: Provide the session via a static singleton method</h3>
+
+<p><code class="language-plaintext highlighter-rouge">+[Networker dataSession]</code> is a static singleton method that returns a singleton <code class="language-plaintext highlighter-rouge">NSURLSession</code> object used for data fetches and file downloads. The more we centralise our networking, the easier it will be to control it. Advantages:</p>
+
+<ul>
+  <li>You don’t have to create and configure a <code class="language-plaintext highlighter-rouge">NSURLSession</code> object every time you want to create a <code class="language-plaintext highlighter-rouge">NSURLSessionTask</code></li>
+  <li>You centralise all the information relative to the active tasks in one place. For example, you can do:
+    <div class="language-objective-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="n">self</span> <span class="nf">dataSession</span><span class="p">]</span> <span class="n">getTasksWithCompletionHandler</span><span class="o">:^</span><span class="p">(</span><span class="n">NSArray</span> <span class="o">*</span><span class="n">dataTasks</span><span class="p">,</span> <span class="n">NSArray</span> <span class="o">*</span><span class="n">uploadTasks</span><span class="p">,</span> <span class="n">NSArray</span> <span class="o">*</span><span class="n">downloadTasks</span><span class="p">)</span> <span class="p">{</span>
+  <span class="n">NSLog</span><span class="p">(</span><span class="s">@"Here are my data tasks: %@"</span><span class="p">,</span> <span class="n">dataTasks</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>You centralise control of all the <code class="language-plaintext highlighter-rouge">NSURLSessionTasks</code>, rather than having to make method calls on each individual one. For example:
+```objective-c
+[[self dataSession] invalidateAndCancel];
+[[self dataSession] flushWithCompletionHandler:nil];</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+### Technique 3: Provide a completion block as a method parameter
+
+This is partly a matter of style. When you're writing code that uses `Networker`, it tends to be more readable if the sequence of actions is clear.
+
+This is also a matter of convenience, as the block will easily let you use variables available just in the scope of the method in which the networking was invoked.
+
+Let's do a quick example. Suppose we are inside a separate class. Now our block-based implementation:
+
+```objective-c
+- (void)userPressedButton {
+    __block NSDate *timeButtonPressed = [NSDate date];
+    [Networker fetchContentsOfURL:url completion:^(NSData *data, NSError *error) {
+        [self useData:data forDate:timeButtonPressed];
+    }];
+}
+</code></pre></div></div>
+
+<p>With a delegate-based implementation:</p>
+
+<div class="language-objective-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">@interface</span> <span class="nc">SomeClass</span> <span class="p">:</span> <span class="nc">NSObject</span> <span class="o">&lt;</span><span class="n">NetworkerDelegate</span><span class="o">&gt;</span>
+<span class="k">@end</span>
+
+<span class="k">@implementation</span> <span class="nc">SomeClass</span> <span class="p">{</span>
+    <span class="n">NSDate</span> <span class="o">*</span><span class="n">timeButtonPressed</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">userPressedButton</span> <span class="p">{</span>
+    <span class="n">timeButtonPressed</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSDate</span> <span class="nf">date</span><span class="p">];</span>
+    <span class="p">[</span><span class="n">Networker</span> <span class="nf">fetchContentsOfURL</span><span class="p">:</span><span class="n">url</span><span class="p">];</span>
+<span class="p">}</span>
+<span class="c1">//56 lines further down...</span>
+<span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">networkerDidGetData</span><span class="p">:(</span><span class="n">NSData</span> <span class="o">*</span><span class="p">)</span><span class="nv">data</span> <span class="nf">error</span><span class="p">:(</span><span class="n">NSError</span> <span class="o">*</span><span class="p">)</span><span class="nv">error</span> <span class="p">{</span>
+    <span class="p">[</span><span class="n">self</span> <span class="nf">useData</span><span class="p">:</span><span class="n">data</span> <span class="nf">forDate</span><span class="p">:</span><span class="n">timeButtonPressed</span><span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The block-based alternative is shorter and more readable.</p>
+
+<p>Also, remember that calling a block that’s <code class="language-plaintext highlighter-rouge">nil</code> results in a crash, so we check we do have a <code class="language-plaintext highlighter-rouge">completionHandler</code> before calling it.</p>
+
+<h3 id="technique-4-use-class-methods">Technique 4: Use class methods</h3>
+
+<p>There is little use for <code class="language-plaintext highlighter-rouge">Networker</code> to have instance variables if it is going to be a single, centralised networking hub.</p>
+
+<p>The main advantage of class methods is that it avoids other objects the hassle about having to manage <code class="language-plaintext highlighter-rouge">Networker</code> instances.</p>
+
+<p>Note that we are assuming that we are not required to report the progress of individual NSURLSessionTasks. If you’re downloading potentially large and need to report the download progress to your users, then you need <code class="language-plaintext highlighter-rouge">Networker</code></p>
+
+<h3 id="trying-it-out">Trying it out</h3>
+
+<p>We’re going to put our <code class="language-plaintext highlighter-rouge">Networker</code> to the test, by using it on two free online APIs:</p>
+<ul>
+  <li>We’ll use the Open Weather Map API to get temperature data for Kathmandu.</li>
+  <li>We’ll use the Reddit API to download images.</li>
+</ul>
+
+<p>Here’s the idea:</p>
+
+<ol>
+  <li>Fetch the title of the top post on the front page of Reddit.</li>
+  <li>Use that as a search query to search for a picture on Reddit.</li>
+  <li>Download the image and display it.</li>
+</ol>
+
+<p>Open <strong>ViewController.m</strong> and add these lines:</p>
+
+<div class="language-objective-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">#import "Networker.h"
+</span>
+<span class="k">@implementation</span> <span class="nc">ViewController</span>
+
+<span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="nf">viewDidAppear</span><span class="p">:(</span><span class="n">BOOL</span><span class="p">)</span><span class="nv">animated</span> <span class="p">{</span>
+    <span class="p">[</span><span class="n">super</span> <span class="nf">viewDidAppear</span><span class="p">:</span><span class="n">animated</span><span class="p">];</span>
+
+    <span class="n">NSURL</span> <span class="o">*</span><span class="n">redditFrontPageJSON</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSURL</span> <span class="nf">URLWithString</span><span class="p">:</span><span class="s">@"http://www.reddit.com/r/pics.json"</span><span class="p">];</span>
+
+    <span class="p">[</span><span class="n">Networker</span> <span class="nf">fetchContentsOfURL</span><span class="p">:</span><span class="n">redditFrontPageJSON</span> <span class="nf">completion</span><span class="p">:</span><span class="o">^</span><span class="p">(</span><span class="n">NSData</span> <span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">error</span> <span class="o">==</span> <span class="nb">nil</span><span class="p">)</span> <span class="p">{</span>
+            <span class="n">NSError</span> <span class="o">*</span><span class="n">jsonParsingError</span> <span class="o">=</span> <span class="nb">nil</span><span class="p">;</span>
+            <span class="n">NSDictionary</span> <span class="o">*</span><span class="n">redditJSON</span> <span class="o">=</span> <span class="p">(</span><span class="n">NSDictionary</span> <span class="o">*</span><span class="p">)[</span><span class="n">NSJSONSerialization</span> <span class="nf">JSONObjectWithData</span><span class="p">:</span><span class="n">data</span> <span class="nf">options</span><span class="p">:</span><span class="n">kNilOptions</span> <span class="n">error</span><span class="o">:&amp;</span><span class="n">jsonParsingError</span><span class="p">];</span>
+
+            <span class="k">if</span> <span class="p">(</span><span class="n">jsonParsingError</span> <span class="o">==</span> <span class="nb">nil</span><span class="p">)</span> <span class="p">{</span>
+                <span class="n">NSArray</span> <span class="o">*</span><span class="n">redditPosts</span> <span class="o">=</span> <span class="n">redditJSON</span><span class="p">[</span><span class="s">@"data"</span><span class="p">][</span><span class="s">@"children"</span><span class="p">];</span>
+                <span class="n">NSDictionary</span> <span class="o">*</span><span class="n">topPost</span> <span class="o">=</span> <span class="p">[</span><span class="n">redditPosts</span> <span class="nf">firstObject</span><span class="p">];</span>
+
+                <span class="n">NSString</span> <span class="o">*</span><span class="n">thumbnailURL</span> <span class="o">=</span> <span class="n">topPost</span><span class="p">[</span><span class="s">@"data"</span><span class="p">][</span><span class="s">@"thumbnail"</span><span class="p">];</span>
+                <span class="n">NSURL</span> <span class="o">*</span><span class="n">documents</span> <span class="o">=</span> <span class="p">[[[</span><span class="n">NSFileManager</span> <span class="nf">defaultManager</span><span class="p">]</span> <span class="nf">URLsForDirectory</span><span class="p">:</span><span class="n">NSDocumentDirectory</span> <span class="nf">inDomains</span><span class="p">:</span><span class="nf">NSUserDomainMask</span><span class="p">]</span> <span class="n">firstObject</span><span class="p">];</span>
+                <span class="n">NSURL</span> <span class="o">*</span><span class="n">fileURL</span> <span class="o">=</span> <span class="p">[</span><span class="n">documents</span> <span class="nf">URLByAppendingPathComponent</span><span class="p">:[</span><span class="n">thumbnailURL</span> <span class="nf">lastPathComponent</span><span class="p">]];</span>
+
+                <span class="p">[</span><span class="n">Networker</span> <span class="nf">downloadFileAtURL</span><span class="p">:[</span><span class="n">NSURL</span> <span class="nf">URLWithString</span><span class="p">:</span><span class="n">thumbnailURL</span><span class="p">]</span> <span class="nf">toLocation</span><span class="p">:</span><span class="n">fileURL</span> <span class="n">completion</span><span class="o">:^</span><span class="p">(</span><span class="n">NSError</span> <span class="o">*</span><span class="n">error</span><span class="p">)</span> <span class="p">{</span>
+
+                    <span class="k">if</span> <span class="p">(</span><span class="n">error</span> <span class="o">==</span> <span class="nb">nil</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="n">dispatch_async</span><span class="p">(</span><span class="n">dispatch_get_main_queue</span><span class="p">(),</span> <span class="o">^</span><span class="p">{</span>
+                            <span class="n">UIImage</span> <span class="o">*</span><span class="n">image</span> <span class="o">=</span> <span class="p">[</span><span class="n">UIImage</span> <span class="nf">imageWithContentsOfFile</span><span class="p">:[</span><span class="n">fileURL</span> <span class="nf">path</span><span class="p">]];</span>
+                            <span class="n">UIImageView</span> <span class="o">*</span><span class="n">imageView</span> <span class="o">=</span> <span class="p">[[</span><span class="n">UIImageView</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">initWithImage</span><span class="p">:</span><span class="n">image</span><span class="p">];</span>
+                            <span class="p">[</span><span class="n">imageView</span> <span class="nf">setCenter</span><span class="p">:</span><span class="n">self</span><span class="p">.</span><span class="n">view</span><span class="p">.</span><span class="n">center</span><span class="p">];</span>
+                            <span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">view</span> <span class="nf">addSubview</span><span class="p">:</span><span class="n">imageView</span><span class="p">];</span>
+                        <span class="p">});</span>
+                    <span class="p">}</span>
+                    <span class="k">else</span> <span class="n">NSLog</span><span class="p">(</span><span class="s">@"Error downloading image: %@"</span><span class="p">,</span> <span class="n">error</span><span class="p">);</span>
+                <span class="p">}];</span>
+            <span class="p">}</span>
+            <span class="k">else</span> <span class="n">NSLog</span><span class="p">(</span><span class="s">@"JSON parsing Error: %@"</span><span class="p">,</span> <span class="n">jsonParsingError</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}];</span>
+<span class="p">}</span>
+
+<span class="k">@end</span>
+</code></pre></div></div>
+
+
+  </div>
+
+
+
+<div class="comments">
+	<div id="disqus_thread"></div>
+	<script type="text/javascript">
+	    var disqus_shortname = 'arielelkin';
+	    (function() {
+	        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+	        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+	        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+	    })();
+	</script>
+	<noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+
+
+
+</article>

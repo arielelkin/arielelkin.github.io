@@ -1,0 +1,226 @@
+---
+title: "Digital Estate Planning"
+description: ""
+url: "/articles/digital-estate-planning.html"
+nav_section: "writing"
+legacy: true
+---
+<article class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">Digital Estate Planning</h1>
+  </header>
+
+
+<p><em>First published on February 24, 2017</em><p>
+
+
+  <div class="post-content">
+    <!-- MarkdownTOC -->
+
+<ul>
+  <li><a href="#motivation">Motivation</a></li>
+  <li><a href="#components">Components</a>
+    <ul>
+      <li><a href="#assets">Assets</a></li>
+      <li><a href="#persistence-types">Persistence Types</a></li>
+      <li><a href="#executors">Executors</a></li>
+      <li><a href="#digital-testament">Digital Testament</a></li>
+    </ul>
+  </li>
+  <li><a href="#requirements-of-privacy-preserving-digital-estate-planning-strategies-and-protocols">Requirements Of Privacy-preserving Digital Estate Planning Strategies And Protocols</a>
+    <ul>
+      <li><a href="#comprehensiveness">Comprehensiveness</a></li>
+      <li><a href="#privacy-preservation">Privacy-Preservation</a></li>
+      <li><a href="#convenience">Convenience</a></li>
+    </ul>
+  </li>
+  <li><a href="#protocols">Protocols</a>
+    <ul>
+      <li><a href="#centralised-fiduciaries">Centralised Fiduciaries</a></li>
+      <li><a href="#secret-sharing-schemes">Secret Sharing Schemes</a></li>
+    </ul>
+  </li>
+  <li><a href="#comments">Comments</a></li>
+  <li><a href="#changelog">Changelog</a></li>
+  <li><a href="#acknowledgements">Acknowledgements</a></li>
+  <li><a href="#references-and-further-reading">References and Further Reading</a></li>
+</ul>
+
+<!-- /MarkdownTOC -->
+
+<h1 id="motivation">Motivation</h1>
+
+<p>Traditional technologies protect a user’s privacy by upholding the basic information security directive that the user, and only the user, have sole exclusive custody and knowledge of his keys. They also assume, both in theory and in practice, that the user is immortal and perennially healthy. The corollary of many of these policies is that a (deceased) user is buried with his keys.</p>
+
+<p>This is an awkward situation for many people: those of us who are both privacy-conscious and uncomfortable at the prospect of their keys following them to the grave. (Note that death is not the only life event that gives rise to this problem: events such as physical incapacitation or incarceration are equally problematic). Yet no widely-used technology offers any provisions for passing on the keys to the entirety of a person’s digital assets after their death. Most workarounds, such as sharing a copy of one’s private key with someone else, entail security risks and privacy curtailments. Indeed, a digital asset can be said to be part of one’s digital estate if one has private access to it.</p>
+
+<p>However, passing on one’s digital estate after one’s death is an issue that has received little attention from academic Computer Science, and little originality from the private sector. Prior research in the field of Computer Science has focused on best practices in passing digital assets priorly known to or under custody of a third-party, viz. one’s pre-existing social media account; but so far, no satisfactory overarching strategies have been proposed that can handle the entirety of a person’s digital assets.</p>
+
+<p>The aim of the present article is to suggest a formal framework for thinking about digital estate planning: A <strong>digital estate</strong> is a set of digital <em>assets</em> with pre-assigned <em>persistence types</em>. Its <strong>planning</strong> refers to a testator and a predesignated group of <em>executors</em> following a predefined <em>protocol</em> for the processing of the assets after the testator’s death.</p>
+
+<p>We will discuss acceptable criteria for reliable, user-friendly, and privacy-enhancing digital estate planning protocols and tools, and argue that these criteria can be satisfied by threshold cryptosystems.</p>
+
+<h1 id="components">Components</h1>
+
+<h2 id="assets">Assets</h2>
+
+<p>A person’s digital estate is the sum of the digital assets that he has private access to. It includes files stored remotely or locally on his devices, as well as the entitlements granted by the person’s account credentials, passwords, or keys.</p>
+
+<p>Digital files are a type of digital asset, and can be of two kinds as far as a digital estate is concerned. Those not available to the public to which the person has read or write access (such as the person’s personal documents and images), and those available to the public to which the person has private write access (such as images published on the person’s blog).</p>
+
+<p>Assets also include account credentials and the corresponding assets, persona, and entitlements they grant access to. For example, a person’s YouTube account credentials grant access to
+the videos the person uploaded to YouTube, the capability to remove previously uploaded videos or upload new ones, as well as the online identity used by the person to carry out various tasks within YouTube, such as posting comments on videos. Another typical example is a person’s email account credentials, which grant access to the person’s email correspondence, as well as the capability to permanently delete email messages or send new ones.</p>
+
+<p>Assets can take many other forms. They include the person’s private encryption keys (e.g. those used in PGP or SSH), the password for logging into the person’s computer, a mobile device PIN code, or web domain names.</p>
+
+<h2 id="persistence-types">Persistence Types</h2>
+
+<p>For every asset or group of assets in his digital estate, a person, i.e. the <em>testator</em>, must specify if and how the asset should outlast him.
+Assets may be assigned one of the following persistence types:</p>
+
+<ol>
+  <li><em>No Persistence</em>: the asset must be permanently destroyed as soon as possible after the person’s death.</li>
+  <li><em>Private Immutable Persistence</em>: the asset must be preserved in the state it was left by the person, its access must be restricted to a predesignated group of people.</li>
+  <li><em>Public Immutable Persistence</em>: the asset should be made available to the public and must be preserved in the state it was left by the person.</li>
+  <li><em>Public Mutable Persistence</em>: the asset should be made available to the public and may be modified by the public.</li>
+</ol>
+
+<p>(A testator’s wishes with regards to a particular asset’s persistence may not necessarily fit with one of the above types, in which case he should simply specify the way he wishes the asset to persist; indeed the purpose of the proposed persistence types is to have the user clarify his intent with regards to the asset’s persistence.)</p>
+
+<h2 id="executors">Executors</h2>
+
+<p>For every asset or group of assets in his digital estate, a testator must designate one or more persons or organisations to whom ownership will be transferred for the purposes of assigning it the required persistence type, and, if applicable, managing it thereafter.</p>
+
+<h2 id="digital-testament">Digital Testament</h2>
+
+<p>A <em>digital testament</em> is a text document that:</p>
+
+<ul>
+  <li>Rounds up the testator’s estate</li>
+  <li>Specificies individual digital assets’ persistence types</li>
+  <li>Designates executors</li>
+</ul>
+
+<h1 id="requirements-of-privacy-preserving-digital-estate-planning-strategies-and-protocols">Requirements Of Privacy-preserving Digital Estate Planning Strategies And Protocols</h1>
+
+<p>A digital estate planning strategy or protocol is <em>comprehensive</em>, <em>privacy-preserving</em>, <em>reliable</em>, and <em>convenient</em> if it satisfies the following criteria:</p>
+
+<h2 id="comprehensiveness">Comprehensiveness</h2>
+
+<p>It clearly specifies the entirety of the estate assets (to the testator’s satisfaction), their desired persistence types, and designates a set of executors.</p>
+
+<h2 id="privacy-preservation">Privacy-Preservation</h2>
+<ol>
+  <li>it demonstrably does not grant access to or knowledge of any part of the estate to any entity other than the testator before his death.</li>
+  <li>it demonstrably grants access to the estate’s assets to just the executors predesignated in the estate, but to no executor individually.</li>
+  <li>it can be authenticated as coming from the stated testator.</li>
+</ol>
+
+<h2 id="convenience">Convenience</h2>
+<p>The testator can, at any point and without compromising ease of use or privacy:</p>
+
+<ol>
+  <li>add, edit, or remove assets</li>
+  <li>edit their persistence types</li>
+  <li>edit the executors list.</li>
+</ol>
+
+<h1 id="protocols">Protocols</h1>
+
+<h2 id="centralised-fiduciaries">Centralised Fiduciaries</h2>
+
+<p>Many online services, such as Securesafe, are designed to assist with digital estate planning. The testator typically stores account credentials and files on the service’s cloud and designates beneficiaries who will be given access to the assets in his account in the event of his death.</p>
+
+<p>These services usually satisfy <strong>Convenience</strong> and <strong>Comprehensiveness</strong> criteria, but fail to satisfy the <strong>Privacy-Preservation</strong> criterion: the testator must share knowledge of and potentially access to his digital estate with the service. And the majority being closed-source, they require an undue amount of trust placed on a third-party.</p>
+
+<h2 id="secret-sharing-schemes">Secret Sharing Schemes</h2>
+
+<p>Secret sharing schemes, in which several parties must cooperate in the decryption process, without the need of a trusted central entity, are adequate for the purposes of privacy-preserving digital estate planning.</p>
+
+<p>In a basic implementation, the testator is responsible for dividing the testament into individual encrypted shares and distributing them among his executors.</p>
+
+<p>Distributing the shares to several parties increases the scheme’s security, as no individual executor can access the cleartext testament without colluding with the other executors. An attacker has to compromise either the testator’s or all executors’ shares in order to gain access to the testament.</p>
+
+<p>This also performs better than “dead man’s switch” time-based schemes in granting access to the document at the person’s death, for if the shares are distributed among executors relatively close to the person, the executors can personally satisfy themselves that the person is indeed deceased and collaborate to decrypt the testament.</p>
+
+<p>An additional advantage of such a scheme is that can readily be implemented so as to offer information-theoretic security via the use of Shamir’s Secret Sharing, an encryption algorithm designed for such use cases. (This implies that an attacker would not be able to break the encryption in theory and in practice, regardless of the amount of computing power used, as long as he does not compromise a sufficient number of shares).</p>
+
+<p>Unlike Centralised Fiduciary systems, such a Secret Sharing Scheme fully satisfies the <strong>Privacy-Preservation</strong> and <strong>Comprehensiveness</strong> criteria above.</p>
+
+<p>However, it falls short of satisfying the Convenience criteria, for our digital estates evolve quickly: we regularly sign up for new services, accumulate new assets, change our passwords, etc. This scheme would require the testator to re-encrypt and re-distribute his testament every time he wishes to edit it; this compromises ease of use.</p>
+
+<h3 id="suggested-implementation-of-secret-sharing-schemes-for-digital-estate-planning">Suggested Implementation of Secret Sharing Schemes for Digital Estate Planning</h3>
+
+<p>A serial combination of symmetric-key cryptography and secret sharing schemes can improve the usability of secret sharing schemes for digital estate planning. The following sequence is suggested:</p>
+
+<ol>
+  <li>Alice encrypts her digital testament using a symmetric encryption algorithm, splitting the key according to a threshold cryptosystem</li>
+  <li>Alice publishes the encrypted testament.</li>
+  <li>To each executor, Alice gives one of the shares of the encrypted key.</li>
+</ol>
+
+<p>Under this scheme, Alice may update her testament at will without having to notify her executors, and the <strong>Convenience</strong> criteria is fully satisfied. Alice must now trust a third-party for the broadcasting of her testament, but nowadays there exists many adequate decentralised file storage systems (such as IPFS, Storj, or Tahoe-LAFS).</p>
+
+<h1 id="comments">Comments</h1>
+
+<p>Follow and participate in the discussion of this article on</p>
+
+<ul>
+  <li><a href="https://news.ycombinator.com/item?id=14292243">Hacker News</a></li>
+  <li><a href="https://www.reddit.com/r/technology/comments/69yq7n/how_will_you_pass_on_your_digital_assets_after/">/r/technology</a></li>
+  <li><a href="https://slowtechberlin.de/mailman/private/slowtechberlin/2017-May/thread.html">SlowTech Berlin Mailing List</a></li>
+</ul>
+
+<h1 id="changelog">Changelog</h1>
+
+<p>You can track this article’s edits <a href="https://github.com/arielelkin/site_source/commits/master/articles/digital-estate-planning.markdown">here</a>.</p>
+
+<h1 id="acknowledgements">Acknowledgements</h1>
+
+<p>My thanks to Alejandro A.F. Japkin (NINA Science co-founder), G. Moore, J.M. Lindemann, and Pablo Vasquez.</p>
+
+<h1 id="references-and-further-reading">References and Further Reading</h1>
+
+<ul>
+  <li>
+    <p>Micklitz, S., Ortlieb M., and Staddon, J. 2013. “I hereby leave my email to…”: Data Usage Control and the Digital Estate. In <em>Security and Privacy Workshops (SPW)</em>, IEEE. <a href="http://dx.doi.org/10.1109/SPW.2013.28">http://dx.doi.org/10.1109/SPW.2013.28</a></p>
+  </li>
+  <li>
+    <p>Tsaasan, A. M., Kusumakaulika, N., and Brubaker, J. R. 2015. Design Considerations and Implications in Post-Mortem Data Management. In <em>iConference 2015 Proceedings</em>. <a href="http://hdl.handle.net/2142/73729">http://hdl.handle.net/2142/73729</a></p>
+  </li>
+  <li>
+    <p>Brubaker, J. R., Dombrowski, L. S., Gilbert, A. M., Kusumakaulika, N., &amp; Hayes, G. R. 2014, April. Stewarding a legacy: responsibilities and relationships in the management of post-mortem data. In <em>Proceedings of the SIGCHI Conference on Human Factors</em> in Computing Systems (pp. 4157-4166). ACM. <a href="http://dx.doi.org/10.1145/2556288.2557059">http://dx.doi.org/10.1145/2556288.2557059</a></p>
+  </li>
+  <li>
+    <p>Bahri, L., Carminati, B., &amp; Ferrari, E. 2015, August. What happens to my online social estate when I am gone? An integrated approach to posthumous online data management. In <em>Information Reuse and Integration (IRI)</em>, 2015 IEEE International Conference on (pp. 31-38). IEEE. <a href="http://dx.doi.org/10.1109/IRI.2015.16">http://dx.doi.org/10.1109/IRI.2015.16</a></p>
+  </li>
+  <li>
+    <p>Shamir, A. 1979. How to share a secret. <em>Communications of the ACM</em>, 22(11), 612-613. DOI=http://dx.doi.org/10.1145/359168.359176
+Pedersen, T. P. 1991, April. A threshold cryptosystem without a trusted party. In Advances in Cryptology—EUROCRYPT’91 (pp. 522-526). <a href="http://dx.doi.org/10.1007/3-540-46416-6_47">http://dx.doi.org/10.1007/3-540-46416-6_47</a></p>
+  </li>
+  <li>
+    <p>Digital Estate Planning Online Services List. Retrieved April 2016. The Digital Beyond. <a href="http://www.thedigitalbeyond.com/online-services-list/">http://www.thedigitalbeyond.com/online-services-list/</a></p>
+  </li>
+  <li>
+    <p>Rijmenants, D. 2009. Secret Splitting: A Practical and Secure Way to Delegate Keys. <a href="http://users.telenet.be/d.rijmenants/papers/secret_splitting.pdf">http://users.telenet.be/d.rijmenants/papers/secret_splitting.pdf</a></p>
+  </li>
+  <li>
+    <p>Arnold, C. 2013. How to Manage Your Digital Afterlife. In Scientific American. <a href="http://www.scientificamerican.com/article/how-to-manage-your-digital-afterlife/">http://www.scientificamerican.com/article/how-to-manage-your-digital-afterlife/</a></p>
+  </li>
+  <li>
+    <p>Walter et al. 2011. Does The Internet Change How We Die And Mourn? An Overview. <a href="https://www.scribd.com/document/119759720/Does-the-Internet-change-the-way-we-die-and-mourn-An-Overview">https://www.scribd.com/document/119759720/Does-the-Internet-change-the-way-we-die-and-mourn-An-Overview</a></p>
+  </li>
+  <li>
+    <p>Walker, R. 2011. Cyberspace When You’re Dead. <a href="http://www.nytimes.com/2011/01/09/magazine/09Immortality-t.html">http://www.nytimes.com/2011/01/09/magazine/09Immortality-t.html</a></p>
+  </li>
+  <li>
+    <p>Doctorow, C. 2009. When I’m dead, how will my loved ones break my password? <a href="http://www.theguardian.com/technology/2009/jun/30/data-protection-internet">http://www.theguardian.com/technology/2009/jun/30/data-protection-internet</a></p>
+  </li>
+</ul>
+
+  </div>
+
+
+
+</article>

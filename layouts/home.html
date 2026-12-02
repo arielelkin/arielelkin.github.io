@@ -1,0 +1,26 @@
+{{ define "main" }}
+<header class="directory-heading">
+  <h1>Ariel Elkin</h1>
+  <p>I develop software for iOS and macOS and build interactive projects about geometry, tiling, and colour.</p>
+</header>
+
+<section aria-labelledby="selected-projects">
+  <div class="section-heading">
+    <h2 id="selected-projects">Selected projects</h2>
+    <a href="/projects/">Explore all collections</a>
+  </div>
+  <div class="project-grid">
+    {{ range hugo.Data.projects }}
+      {{ $project := index .projects 0 }}
+      <article class="project-card">
+        <a class="project-cover" href="{{ $project.url }}">
+          <img src="{{ .image }}" alt="{{ .image_alt }}" width="800" height="500">
+          <h3>{{ $project.title }}</h3>
+        </a>
+        <p>{{ $project.description }}</p>
+        <a class="collection-link" href="/projects/{{ .id }}/">{{ .title }}</a>
+      </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

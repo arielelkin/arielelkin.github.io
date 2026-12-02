@@ -1,0 +1,22 @@
+{{ define "main" }}
+  {{ if eq .Section "projects" }}
+    <header class="directory-heading">
+      <h1>Projects</h1>
+      <p>Interactive experiments and tools for exploring patterns, forms, and colour.</p>
+    </header>
+
+    <ul class="project-grid collection-grid">
+      {{ range hugo.Data.projects }}
+        <li class="project-card">
+          <a class="project-cover" href="/projects/{{ .id }}/">
+            <img src="{{ .image }}" alt="" width="800" height="500">
+            <h2>{{ .title }}</h2>
+          </a>
+          <p>{{ .description }}</p>
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ .Content }}
+  {{ end }}
+{{ end }}

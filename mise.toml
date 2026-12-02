@@ -1,0 +1,10 @@
+[tools]
+"hugo-extended" = "0.162.0"
+
+[tasks.build]
+description = "Build the production site"
+run = "hugo --environment production --cleanDestinationDir --panicOnWarning"
+
+[tasks.serve-site]
+description = "Preview the site locally"
+run = "hugo server --disableFastRender --renderToMemory --noHTTPCache --port 1313"

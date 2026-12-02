@@ -1,0 +1,120 @@
+---
+title: "UILabel + UIScrollView + Auto Layout"
+description: ""
+url: "/articles/uilabel-plus-uiscrollview-plus-autolayout.html"
+nav_section: "writing"
+legacy: true
+---
+<article class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">UILabel + UIScrollView + Auto Layout</h1>
+  </header>
+
+
+<p><em>First published on September 13, 2014</em><p>
+
+
+  <div class="post-content">
+    <h2 id="introduction">Introduction</h2>
+<p>In this article I’ll explain how to easily fit a <code class="language-plaintext highlighter-rouge">UILabel</code> of variable height into a <code class="language-plaintext highlighter-rouge">UIScrollView</code> using Auto Layout, for those scenarios where a <code class="language-plaintext highlighter-rouge">UITextView</code> won’t do.</p>
+
+<p>Why? Because Auto Layout will make sure the label’s <code class="language-plaintext highlighter-rouge">frame</code> and the scrollview’s <code class="language-plaintext highlighter-rouge">contentSize</code> will be the ones you want, regardless of orientation and device size. No more calls to <code class="language-plaintext highlighter-rouge">sizeToFit</code> or <code class="language-plaintext highlighter-rouge">setContentSize</code>!</p>
+
+<p><img src="https://i.imgur.com/Dogopki.png" width="200" /></p>
+
+<h2 id="code">Code</h2>
+
+<p>You can go ahead and copy and paste this in an empty view controller to see in action:</p>
+
+<div class="language-objective-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+<span class="k">-</span> <span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">viewDidLoad</span>
+<span class="p">{</span>
+    <span class="p">[</span><span class="n">super</span> <span class="nf">viewDidLoad</span><span class="p">];</span>
+
+    <span class="cm">/*** Init the scrollview and the label ***/</span>
+
+    <span class="n">UIScrollView</span> <span class="o">*</span><span class="n">scrollView</span><span class="o">=</span> <span class="p">[</span><span class="n">UIScrollView</span> <span class="nf">new</span><span class="p">];</span>
+    <span class="n">scrollView</span><span class="p">.</span><span class="n">translatesAutoresizingMaskIntoConstraints</span> <span class="o">=</span> <span class="nb">NO</span><span class="p">;</span>
+    <span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">view</span> <span class="nf">addSubview</span><span class="p">:</span><span class="n">scrollView</span><span class="p">];</span>
+
+    <span class="n">UILabel</span> <span class="o">*</span><span class="n">scrollViewLabel</span> <span class="o">=</span> <span class="p">[[</span><span class="n">UILabel</span> <span class="nf">alloc</span><span class="p">]</span> <span class="nf">init</span><span class="p">];</span>
+    <span class="n">scrollViewLabel</span><span class="p">.</span><span class="n">numberOfLines</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+    <span class="n">scrollViewLabel</span><span class="p">.</span><span class="n">translatesAutoresizingMaskIntoConstraints</span> <span class="o">=</span> <span class="nb">NO</span><span class="p">;</span>
+    <span class="p">[</span><span class="n">scrollView</span> <span class="nf">addSubview</span><span class="p">:</span><span class="n">scrollViewLabel</span><span class="p">];</span>
+
+    <span class="n">scrollViewLabel</span><span class="p">.</span><span class="n">text</span> <span class="o">=</span> <span class="s">@"Bacon ipsum dolor sit amet drumstick meatloaf filet mignon ham t-bone andouille meatball venison cow capicola jerky shankle shoulder ground round. Shank filet mignon pork chop ham hock, short ribs jerky prosciutto tongue porchetta. Biltong kevin strip steak tail jowl jerky boudin drumstick pastrami bresaola. Sirloin tail shoulder salami, hamburger beef doner turducken chuck boudin kielbasa sausage pork loin. Ball tip leberkas fatback, pork chop tail ham ribeye. Bresaola pancetta jerky beef kielbasa frankfurter, corned beef filet mignon ribeye tongue porchetta. Prosciutto short loin sirloin doner brisket jerky swine sausage bresaola chuck. Meatloaf pork chop ribeye bacon jerky turducken, andouille pork belly beef ribs ham hock leberkas. Andouille tri-tip capicola beef t-bone shank tenderloin turducken ball tip salami pork belly shankle. Kielbasa pastrami brisket, kevin spare ribs swine tail beef jerky venison filet mignon. Kevin leberkas ball tip, brisket bresaola chuck meatloaf beef doner drumstick hamburger capicola chicken. Tri-tip biltong drumstick pork prosciutto strip steak pastrami brisket shank hamburger flank tail cow. Pastrami beef ribs ribeye boudin spare ribs pork loin. Meatloaf tail pork belly strip steak doner. T-bone meatball pastrami, pork strip steak salami tail beef boudin leberkas. Venison t-bone fatback, pig brisket pork loin landjaeger turkey tri-tip biltong. Drumstick tri-tip hamburger boudin meatball pork pork chop short ribs chuck doner t-bone bacon frankfurter porchetta beef. Turkey cow meatball andouille pancetta, flank strip steak ham hock. Frankfurter corned beef rump turducken brisket, jerky short loin flank tri-tip ball tip ham hock swine spare ribs."</span><span class="p">;</span>
+
+
+	  <span class="cm">/*** Auto Layout ***/</span>
+
+    <span class="n">NSDictionary</span> <span class="o">*</span><span class="n">views</span> <span class="o">=</span> <span class="n">NSDictionaryOfVariableBindings</span><span class="p">(</span><span class="n">scrollView</span><span class="p">,</span> <span class="n">scrollViewLabel</span><span class="p">);</span>
+
+    <span class="n">NSArray</span> <span class="o">*</span><span class="n">scrollViewLabelConstraints</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSLayoutConstraint</span> <span class="nf">constraintsWithVisualFormat</span><span class="p">:</span><span class="s">@"H:|[scrollViewLabel(scrollView)]"</span> <span class="nf">options</span><span class="p">:</span><span class="mi">0</span> <span class="n">metrics</span><span class="o">:</span><span class="nb">nil</span> <span class="n">views</span><span class="o">:</span><span class="n">views</span><span class="p">];</span>
+    <span class="p">[</span><span class="n">scrollView</span> <span class="nf">addConstraints</span><span class="p">:</span><span class="n">scrollViewLabelConstraints</span><span class="p">];</span>
+
+    <span class="n">scrollViewLabelConstraints</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSLayoutConstraint</span> <span class="nf">constraintsWithVisualFormat</span><span class="p">:</span><span class="s">@"V:|[scrollViewLabel]|"</span> <span class="nf">options</span><span class="p">:</span><span class="mi">0</span> <span class="n">metrics</span><span class="o">:</span><span class="nb">nil</span> <span class="n">views</span><span class="o">:</span><span class="n">views</span><span class="p">];</span>
+    <span class="p">[</span><span class="n">scrollView</span> <span class="nf">addConstraints</span><span class="p">:</span><span class="n">scrollViewLabelConstraints</span><span class="p">];</span>
+
+    <span class="n">NSArray</span> <span class="o">*</span><span class="n">scrollViewConstraints</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSLayoutConstraint</span> <span class="nf">constraintsWithVisualFormat</span><span class="p">:</span><span class="s">@"H:|-[scrollView]-|"</span> <span class="nf">options</span><span class="p">:</span><span class="mi">0</span> <span class="n">metrics</span><span class="o">:</span><span class="nb">nil</span> <span class="n">views</span><span class="o">:</span><span class="n">views</span><span class="p">];</span>
+    <span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">view</span> <span class="nf">addConstraints</span><span class="p">:</span><span class="n">scrollViewConstraints</span><span class="p">];</span>
+
+    <span class="n">scrollViewConstraints</span> <span class="o">=</span> <span class="p">[</span><span class="n">NSLayoutConstraint</span> <span class="nf">constraintsWithVisualFormat</span><span class="p">:</span><span class="s">@"V:|-[scrollView]-|"</span> <span class="nf">options</span><span class="p">:</span><span class="mi">0</span> <span class="n">metrics</span><span class="o">:</span><span class="nb">nil</span> <span class="n">views</span><span class="o">:</span><span class="n">views</span><span class="p">];</span>
+    <span class="p">[</span><span class="n">self</span><span class="p">.</span><span class="n">view</span> <span class="nf">addConstraints</span><span class="p">:</span><span class="n">scrollViewConstraints</span><span class="p">];</span>
+
+<span class="p">}</span>
+
+</code></pre></div></div>
+
+<h2 id="explanation">Explanation</h2>
+
+<h3 id="hscrollviewlabelscrollview"><code class="language-plaintext highlighter-rouge">@"H:|[scrollViewLabel(scrollView)]"</code></h3>
+
+<p>This means: “The width of the label must be equal to the scrollview’s width”.</p>
+
+<p>In AutoLayout, the <code class="language-plaintext highlighter-rouge">contentSize</code> of a scroll view is determined by the size of its subviews. So because the label is the scrollview’s only subview, that constraint also implicitly means “Set the width of the scrollview’s <code class="language-plaintext highlighter-rouge">contentsize</code> to the width of the label”.</p>
+
+<h3 id="vscrollviewlabel"><code class="language-plaintext highlighter-rouge">@"V:|[scrollViewLabel]|"</code></h3>
+
+<p>This means: “The height of the scrollview label must take up all the vertical space it needs within its superview. The scrollview’s <code class="language-plaintext highlighter-rouge">contentSize</code>’s height must also be equal to it”.</p>
+
+<h2 id="references-aka-further-reading">References aka Further Reading</h2>
+
+<h3 id="articles">Articles</h3>
+
+<ul>
+  <li>“Dynamic UILabel height inside UIScrollView with Autolayout” question on Stackoverflow. <a href="http://stackoverflow.com/questions/19192141/dynamic-uilabel-height-inside-uiscrollview-with-autolayout">Link</a></li>
+</ul>
+
+<h3 id="documentation">Documentation</h3>
+
+<ul>
+  <li>“Apple Technical Note TN2154: UIScrollView And Autolayout”. <em>iOS Developer Library.</em> <a href="https://developer.apple.com/library/ios/technotes/tn2154/_index.html">Link</a></li>
+</ul>
+
+<h3 id="filler-text">Filler Text</h3>
+
+<ul>
+  <li>“Bacon Ipsum: A Meatier Lorem Ipsum Generator”. <a href="http://baconipsum.com/">Link</a></li>
+</ul>
+
+  </div>
+
+
+
+<div class="comments">
+	<div id="disqus_thread"></div>
+	<script type="text/javascript">
+	    var disqus_shortname = 'arielelkin';
+	    (function() {
+	        var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+	        dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+	        (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+	    })();
+	</script>
+	<noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+
+
+
+</article>

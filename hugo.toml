@@ -1,0 +1,8 @@
+baseURL = 'https://arivibes.com/'
+locale = 'en'
+title = 'Ariel Elkin'
+disableKinds = ['taxonomy', 'term', 'rss']
+
+[security]
+# Existing articles and pages are stored as checked-in HTML.
+allowContent = ['^text/(html|markdown)$']

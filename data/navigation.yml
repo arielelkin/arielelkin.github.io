@@ -1,0 +1,12 @@
+- title: Projects
+  url: /projects/
+  section: projects
+- title: Software
+  url: /software/
+  section: software
+- title: Writing & Talks
+  url: /writing-talks/
+  section: writing
+- title: About
+  url: /about/
+  section: about

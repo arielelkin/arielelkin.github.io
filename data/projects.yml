@@ -1,0 +1,48 @@
+- id: tiling-symmetry
+  title: Tiling & symmetry
+  description: Explore how shapes repeat, how symmetry shows up in patterns, and how order can emerge without repetition.
+  image: /images/projects/arisearch.webp
+  image_alt: A set of repeating geometric tilings from AriSearch
+  projects:
+    - title: AriSearch
+      url: https://arisearch.arivibes.com/
+      description: Browse repeating tilings discovered during a search for an aperiodic pair of convex shapes.
+    - title: Sub Rosa
+      url: https://sub-rosa.arivibes.com/
+      description: Explore and colour a quasiperiodic tiling made from rhombs.
+    - title: Ferniquilt
+      url: https://ferniquilt.arivibes.com/
+      description: Generate aperiodic tilings by cutting and projecting a higher-dimensional lattice.
+    - title: Symmetry X-ray
+      url: https://symmetry-xray.arivibes.com/
+      description: Compare the symmetry of narrow bands with that of the wallpaper patterns they come from.
+- id: geometric-forms
+  title: Geometric forms & mathematical art
+  description: Experiment with three-dimensional forms, fullerene structures, and the regions that emerge where curves overlap.
+  image: /images/projects/hartelier.webp
+  image_alt: A twisted torus modelled in Hartelier
+  projects:
+    - title: Hartelier
+      url: https://hartelier.arivibes.com/
+      description: Shape a three-dimensional form, inspect its wireframe, and export an STL model.
+    - title: Telstar Atlas
+      url: https://telstar-atlas.arivibes.com/
+      description: Browse and compare 1,812 fullerene structures made of 60 carbon atoms.
+    - title: Mitchell Flood
+      url: https://mitchell-flood.arivibes.com/
+      description: Colour the regions enclosed by two overlapping recursive curves.
+- id: mosaic-colour
+  title: Mosaic & colour tools
+  description: Compose mosaics, turn images into polygons, and move colour palettes between design tools.
+  image: /images/projects/inventaudrico.webp
+  image_alt: A mosaic composition made with cement tiles in Inventaudrico
+  projects:
+    - title: Inventaudrico
+      url: https://inventaudrico.arivibes.com/
+      description: Compose mosaics with cement tiles from a real inventory.
+    - title: Aripoly
+      url: https://aripoly.arivibes.com/
+      description: Turn an image into flat-colour polygons and export the result as SVG or PNG.
+    - title: Palette Converter
+      url: https://palette-converter.arivibes.com/
+      description: Convert between GIMP GPL palettes and Adobe ASE swatches in the browser.
