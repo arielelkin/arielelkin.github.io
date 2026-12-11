@@ -1,0 +1,3 @@
+Contact: https://arivibes.com/contact.html
+Expires: 2027-12-01T00:00:00Z
+Canonical: https://arivibes.com/.well-known/security.txt
