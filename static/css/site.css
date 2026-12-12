@@ -133,8 +133,9 @@ body { padding-bottom: 120px; }
 
 .home-section { padding-top: 160px; }
 
-/* Project collections are laid as tiles of one rectangle tiling: the ink
-   showing through the gaps draws their shared edges. */
+/* Groups are laid as tiles of one tiling. Without scripts the ink showing
+   through the gaps draws their shared edges; tilings.js redraws them as
+   rhombic, wavy or scalloped lines. */
 .tiles {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -146,6 +147,10 @@ body { padding-bottom: 120px; }
 .tile { min-width: 0; padding: 26px 26px 34px; background: var(--paper); }
 .tile .label { margin-bottom: 18px; }
 .inner-content .tiles { grid-template-columns: minmax(0, 1fr); }
+
+.tiling .tiles { gap: 0; border: 0; background: none; }
+.tiling .tile { padding: 36px 52px 46px; background: none; }
+.tiling-lines { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
 
 .section-intro {
   grid-column: 1 / -1;
@@ -324,6 +329,8 @@ pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: norm
   .tiles { display: block; }
   .tile + .tile { border-top: 2px solid var(--ink); }
   .tile { padding: 22px 18px 28px; }
+  .tiling .tile + .tile { border-top: 0; }
+  .tiling .tile { padding: 28px 26px 32px; }
   .home-section > * + * { margin-top: 36px; }
   .section-intro { display: block; }
   .section-intro .blurb { margin-top: 16px; }

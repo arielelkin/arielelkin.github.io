@@ -10,7 +10,7 @@
     <a class="section-title" href="/projects/"><img src="/images/figures/projects.svg" alt="" width="56" height="56"><h2 id="projects-title">Projects</h2></a>
     <p class="blurb">Interactive experiments and tools for exploring patterns, forms, and colour.</p>
   </header>
-  <div class="tiles span-6">
+  <div class="tiles span-6" data-tiling="rhomb">
     {{ range hugo.Data.projects }}
       {{ $count := len .projects }}
       <div class="tile span-{{ $count }}">
@@ -30,18 +30,20 @@
     <a class="section-title" href="/software/"><img src="/images/figures/software.svg" alt="" width="56" height="56"><h2 id="software-title">Software</h2></a>
     <p class="blurb">Apps for music, museums, shops and science, and open-source libraries that other apps are built on.</p>
   </header>
-  <div class="span-2 side-card">
-    {{ range $home.software.featured }}
-      {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h3") }}
-    {{ end }}
-  </div>
-  <div class="span-4">
-    <h3 class="label">Apps I worked on</h3>
-    <ul class="name-grid">
-      {{ range $home.software.apps }}
-        <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }}</p></li>
+  <div class="tiles span-6" data-tiling="wave">
+    <div class="tile span-2 side-card">
+      {{ range $home.software.featured }}
+        {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h3") }}
       {{ end }}
-    </ul>
+    </div>
+    <div class="tile span-4">
+      <h3 class="label">Apps I worked on</h3>
+      <ul class="name-grid">
+        {{ range $home.software.apps }}
+          <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }}</p></li>
+        {{ end }}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -50,22 +52,27 @@
     <a class="section-title" href="/writing-talks/"><img src="/images/figures/writing.svg" alt="" width="56" height="56"><h2 id="writing-title">Writing &amp; Talks</h2></a>
     <p class="blurb">On iOS development, audio, software ethics, and what happens to your files when you die.</p>
   </header>
-  <div class="span-3 figure-grid of-3">
-    {{ range $home.writing.featured }}
-      {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h3") }}
-    {{ end }}
-  </div>
-  <div class="span-3 talks" id="talks">
-    <h3 class="label">Talks</h3>
-    {{ partial "entry-list.html" $home.writing.talks }}
-  </div>
-  <div class="span-6">
-    <h3 class="label">More writing</h3>
-    <ul class="name-grid of-4">
-      {{ range $home.writing.articles }}
-        <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }} <span class="year">{{ .year }}</span></p></li>
-      {{ end }}
-    </ul>
+  <div class="tiles span-6" data-tiling="scallop">
+    <div class="tile span-3">
+      <h3 class="label">Articles</h3>
+      <div class="figure-grid of-3">
+        {{ range $home.writing.featured }}
+          {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h4") }}
+        {{ end }}
+      </div>
+    </div>
+    <div class="tile span-3 talks" id="talks">
+      <h3 class="label">Talks</h3>
+      {{ partial "entry-list.html" $home.writing.talks }}
+    </div>
+    <div class="tile span-6">
+      <h3 class="label">More writing</h3>
+      <ul class="name-grid of-4">
+        {{ range $home.writing.articles }}
+          <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }} <span class="year">{{ .year }}</span></p></li>
+        {{ end }}
+      </ul>
+    </div>
   </div>
 </section>
 
