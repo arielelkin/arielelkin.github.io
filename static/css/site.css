@@ -160,7 +160,7 @@ body { padding-bottom: 120px; }
   align-items: end;
 }
 
-.section-title { grid-column: span 2; display: flex; align-items: center; gap: 18px; }
+.section-title { grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 18px; }
 .section-title img { flex: none; }
 
 .section-title h2 {
@@ -168,7 +168,6 @@ body { padding-bottom: 120px; }
   letter-spacing: -0.015em;
 }
 
-.section-intro .blurb { grid-column: 3 / span 4; max-width: 56ch; padding-bottom: 4px; }
 a.section-title:hover h2 { color: var(--blue); }
 a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 
@@ -253,7 +252,7 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 /* The text column is centred on the page, with the section mark in the left margin. */
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
+  grid-template-columns: minmax(68px, 1fr) minmax(0, 760px) minmax(68px, 1fr);
   gap: 0 var(--gap);
   padding-top: 64px;
 }
@@ -286,7 +285,7 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 
 /* Articles and other long pages */
 
-.post { max-width: 43rem; line-height: 1.65; overflow-wrap: break-word; }
+.post { max-width: 43rem; margin-inline: auto; line-height: 1.65; overflow-wrap: break-word; }
 .post-header { margin-bottom: 28px; }
 .post > p { color: var(--muted); }
 .post-content { margin-top: 28px; }
@@ -343,7 +342,6 @@ pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: norm
   .tiling .tile { padding: 28px 26px 32px; }
   .home-section > * + * { margin-top: 36px; }
   .section-intro { display: block; }
-  .section-intro .blurb { margin-top: 16px; }
   .section-title h2 { font-size: 2.75rem; }
   .section-title img { width: 48px; height: 48px; }
   .name-grid, .name-grid.of-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

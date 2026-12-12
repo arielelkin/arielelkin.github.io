@@ -59,7 +59,8 @@
   title: Mosaic & colour tools
   description: Compose mosaics, turn images into polygons, and move colour palettes between design tools.
   projects:
-    - title: "Invent\u00ADaudrico"
+    - title: Inventaudrico
+      break_after: Invent
       url: https://inventaudrico.arivibes.com/
       description: Compose mosaics with cement tiles from a real inventory.
       summary: Mosaics from a real inventory of cement tiles.

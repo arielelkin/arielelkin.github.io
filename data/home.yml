@@ -43,7 +43,7 @@ writing:
       summary: Build a playable instrument app from two open-source audio libraries.
       year: 2013
   articles:
-    - title: "OBSOLETE­MEAT: Human Software Engineer Deprecation Notice"
+    - title: "OBSOLETEMEAT: Human Software Engineer Deprecation Notice"
       url: https://obsoletemeat.github.io/
       summary: A formal notice retiring the human software engineer.
       year: 2025

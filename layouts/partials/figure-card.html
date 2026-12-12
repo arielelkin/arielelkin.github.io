@@ -1,8 +1,10 @@
-{{/* item: title, url, figure, and optional year. text: description. level: heading tag, such as "h3". */}}
+{{/* item: title, url, figure, and optional year and break_after (where a long name may wrap). text: description. level: heading tag, such as "h3". */}}
+{{ $title := htmlEscape .item.title }}
+{{ with .item.break_after }}{{ $title = replace $title (htmlEscape .) (printf "%s<wbr>" (htmlEscape .)) }}{{ end }}
 <article class="figure-card">
   <a href="{{ .item.url }}">
     <img src="/images/figures/{{ .item.figure }}.svg" alt="" width="100" height="100">
-    {{ printf "<%s>%s</%s>" .level (htmlEscape .item.title) .level | safeHTML }}
+    {{ printf "<%s>%s</%s>" .level $title .level | safeHTML }}
   </a>
   <p>{{ .text }}{{ with .item.year }} <span class="year">{{ . }}</span>{{ end }}</p>
 </article>

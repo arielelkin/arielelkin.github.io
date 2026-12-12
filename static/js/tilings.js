@@ -27,7 +27,7 @@
   function geometry(group) {
     var sx = snapper(), sy = snapper(), boxes = [];
     Array.prototype.forEach.call(group.children, function (tile) {
-      if (!tile.classList.contains("tile")) return;
+      if (!tile.classList.contains("tile") || getComputedStyle(tile).visibility === "hidden") return;
       var r = tile.getBoundingClientRect();
       if (!r.width || !r.height) return;
       boxes.push({
@@ -64,6 +64,7 @@
     });
     rows.sort(function (p, q) { return p - q; });
     return {
+      corners: corners,
       edges: Object.keys(edges).map(function (k) { return edges[k]; }),
       rows: rows,
       box: boxes.reduce(function (m, b) {
@@ -166,11 +167,12 @@
       var f = make(g, unit), d = "";
       g.edges.forEach(function (e) { d += f.edge(e.a, e.b); });
       lines.appendChild(el("path", { d: d }));
-      ends.push({
-        group: group,
-        top: [f.vertex([g.box.x0, g.box.y0]), f.vertex([g.box.x1, g.box.y0])],
-        bottom: [f.vertex([g.box.x0, g.box.y1]), f.vertex([g.box.x1, g.box.y1])]
-      });
+      // The outermost corners actually occupied on the top and bottom rows.
+      var row = function (y) {
+        var xs = g.corners.filter(function (c) { return c[1] === y; }).map(function (c) { return c[0]; });
+        return [f.vertex([Math.min.apply(null, xs), y]), f.vertex([Math.max.apply(null, xs), y])];
+      };
+      ends.push({ group: group, top: row(g.box.y0), bottom: row(g.box.y1) });
     });
     // Join consecutive homepage tilings, weaving down the right then the left.
     var home = ends.filter(function (e) { return e.group.closest(".home-section"); });
@@ -194,7 +196,7 @@
   if (document.fonts) document.fonts.ready.then(schedule);
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(schedule);
-    document.querySelectorAll(".tiles[data-tiling]").forEach(function (g) { ro.observe(g); });
+    document.querySelectorAll(".tiles[data-tiling], .tiles[data-tiling] > .tile").forEach(function (g) { ro.observe(g); });
     ro.observe(document.body);
   } else {
     addEventListener("resize", schedule);
