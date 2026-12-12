@@ -82,7 +82,7 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   padding-block: 32px;
 }
 
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 30px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 30px; margin-left: auto; }
 
 .site-nav .is-current {
   text-decoration: underline;
@@ -246,17 +246,18 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 
 /* Inner pages */
 
+/* The text column is centred on the page, with the section mark in the left margin. */
 .inner {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr);
   gap: 0 var(--gap);
   padding-top: 64px;
 }
 
-.section-mark { grid-column: span 2; }
+.section-mark { grid-column: 1; }
 .section-mark a { display: inline-block; }
 .section-mark img { display: block; }
-.inner-content { grid-column: span 4; min-width: 0; }
+.inner-content { grid-column: 2; min-width: 0; }
 
 .directory-heading { margin-bottom: 52px; }
 
