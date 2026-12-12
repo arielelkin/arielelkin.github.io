@@ -10,17 +10,19 @@
     <a class="section-title" href="/projects/"><img src="/images/figures/projects.svg" alt="" width="56" height="56"><h2 id="projects-title">Projects</h2></a>
     <p class="blurb">Interactive experiments and tools for exploring patterns, forms, and colour.</p>
   </header>
-  {{ range hugo.Data.projects }}
-    {{ $count := len .projects }}
-    <div class="span-{{ $count }}">
-      <h3 class="label"><a href="/projects/{{ .id }}/">{{ .title }}</a></h3>
-      <div class="figure-grid of-{{ $count }}">
-        {{ range .projects }}
-          {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h4") }}
-        {{ end }}
+  <div class="tiles span-6">
+    {{ range hugo.Data.projects }}
+      {{ $count := len .projects }}
+      <div class="tile span-{{ $count }}">
+        <h3 class="label"><a href="/projects/{{ .id }}/">{{ .title }}</a></h3>
+        <div class="figure-grid of-{{ $count }}">
+          {{ range .projects }}
+            {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h4") }}
+          {{ end }}
+        </div>
       </div>
-    </div>
-  {{ end }}
+    {{ end }}
+  </div>
 </section>
 
 <section class="home-section" id="software" aria-labelledby="software-title">

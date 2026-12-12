@@ -72,9 +72,9 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   padding-inline: clamp(20px, 5vw, 64px);
 }
 
-/* Header and footer */
+/* Header */
 
-.site-header, .site-footer {
+.site-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -82,7 +82,7 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   padding-block: 32px;
 }
 
-.site-nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 6px 30px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 6px 30px; }
 
 .site-nav .is-current {
   text-decoration: underline;
@@ -91,7 +91,7 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   text-underline-offset: 0.35em;
 }
 
-.site-footer { margin-top: 72px; padding-bottom: 48px; }
+body { padding-bottom: 120px; }
 
 /* Homepage */
 
@@ -131,8 +131,21 @@ a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   vertical-align: -0.13em;
 }
 
-.home-section { padding-top: 108px; }
-#projects { row-gap: 76px; }
+.home-section { padding-top: 160px; }
+
+/* Project collections are laid as tiles of one rectangle tiling: the ink
+   showing through the gaps draws their shared edges. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+}
+
+.tile { min-width: 0; padding: 26px 26px 34px; background: var(--paper); }
+.tile .label { margin-bottom: 18px; }
+.inner-content .tiles { grid-template-columns: minmax(0, 1fr); }
 
 .section-intro {
   grid-column: 1 / -1;
@@ -251,7 +264,6 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 .directory-heading p { max-width: 50ch; margin-top: 18px; font-size: 1.1875rem; }
 .breadcrumb { margin-bottom: 14px; }
 
-.collection + .collection { margin-top: 72px; }
 .collection h2, .directory-list h2 { font: 400 2.1rem/1.1 var(--display); }
 .collection > p { max-width: 58ch; margin: 8px 0 24px; }
 
@@ -308,9 +320,11 @@ pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: norm
   .intro, .home-section, .inner { display: block; }
   .intro { padding-top: 40px; }
   .intro p { margin-top: 30px; }
-  .home-section { padding-top: 80px; }
+  .home-section { padding-top: 112px; }
+  .tiles { display: block; }
+  .tile + .tile { border-top: 2px solid var(--ink); }
+  .tile { padding: 22px 18px 28px; }
   .home-section > * + * { margin-top: 36px; }
-  #projects > * + * { margin-top: 56px; }
   .section-intro { display: block; }
   .section-intro .blurb { margin-top: 16px; }
   .section-title h2 { font-size: 2.75rem; }
