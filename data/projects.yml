@@ -22,6 +22,20 @@
       description: Compare the symmetry of narrow bands with that of the wallpaper patterns they come from.
       summary: The symmetry of narrow bands inside wallpaper patterns.
       figure: symmetry-x-ray
+- id: computational-humour
+  title: Computational humour
+  description: Experiments in getting software to be funny.
+  projects:
+    - title: PunHusky Comedy Club
+      url: https://punhusky.arivibes.com/
+      description: An investigation into computational humour. Three software comedians tell jokes live and wait for the laugh.
+      summary: Software comedians tell jokes live and wait for the laugh.
+      figure: punhusky
+    - title: MCGEE
+      url: https://mcgee.arivibes.com/
+      description: Point your camera at anything and hear a short passage about it, written and read aloud on the spot.
+      summary: A camera that narrates what it sees, out loud.
+      figure: mcgee
 - id: geometric-forms
   title: Geometric forms & mathematical art
   description: Experiment with three-dimensional forms, fullerene structures, and the regions that emerge where curves overlap.
