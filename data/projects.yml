@@ -34,10 +34,10 @@
     - title: MCGEE
       url: https://mcgee.arivibes.com/
       description: Point your camera at anything and hear a short passage about it, written and read aloud on the spot.
-      summary: A camera that narrates what it sees, out loud.
+      summary: You always wanted a narrator for your life.
       figure: mcgee
 - id: geometric-forms
-  title: Geometric forms & mathematical art
+  title: Mathematical art
   description: Experiment with three-dimensional forms, fullerene structures, and the regions that emerge where curves overlap.
   projects:
     - title: Hartelier
@@ -59,7 +59,7 @@
   title: Mosaic & colour tools
   description: Compose mosaics, turn images into polygons, and move colour palettes between design tools.
   projects:
-    - title: Inventaudrico
+    - title: "Invent\u00ADaudrico"
       url: https://inventaudrico.arivibes.com/
       description: Compose mosaics with cement tiles from a real inventory.
       summary: Mosaics from a real inventory of cement tiles.

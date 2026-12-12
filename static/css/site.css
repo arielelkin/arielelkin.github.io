@@ -149,7 +149,7 @@ body { padding-bottom: 120px; }
 .inner-content .tiles { grid-template-columns: minmax(0, 1fr); }
 
 .tiling .tiles { gap: 0; border: 0; background: none; }
-.tiling .tile { padding: 36px 52px 46px; background: none; }
+.tiling .tile { padding: 36px clamp(36px, 4vw, 52px) 46px; background: none; }
 .tiling-lines { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
 
 .section-intro {
@@ -194,7 +194,8 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
   gap: 22px var(--gap);
 }
 .name-grid.of-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.name-grid a { line-height: 1.3; }
+.name-grid a { line-height: 1.3; overflow-wrap: break-word; }
+.figure-card p, .name-grid p { hyphens: auto; overflow-wrap: break-word; }
 .name-grid p { margin-top: 4px; color: var(--muted); font-size: 0.90625rem; line-height: 1.45; }
 
 .links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 16px; }
@@ -239,6 +240,9 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 .figure-card h2, .figure-card h3, .figure-card h4 {
   margin: 13px 0 4px;
   font: 400 1.1875rem/1.25 var(--text);
+  /* Long one-word names break (Inventaudrico carries a soft hyphen) rather than spill out of the card. */
+  hyphens: manual;
+  overflow-wrap: break-word;
 }
 
 .featured h3, .large h2 { font-size: 1.5rem; }
@@ -318,6 +322,11 @@ code { padding: 0.1em 0.3em; background: var(--tint); font-size: 0.84em; overflo
 pre { padding: 18px 20px; background: var(--tint); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; }
 pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
 
+/* Below this width a tile squeezed into a third of the page breaks its names, so each gets a full row. */
+@media (max-width: 1100px) {
+  .tiles > .tile { grid-column: 1 / -1; }
+}
+
 /* Stacked layout */
 
 @media (max-width: 900px) {
@@ -344,6 +353,7 @@ pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: norm
 }
 
 @media (max-width: 600px) {
+  .name-grid.of-4 { grid-template-columns: minmax(0, 1fr); }
   .site-nav { gap: 6px 16px; font-size: 0.9375rem; }
   .of-3, .of-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .figure-grid { gap: 26px 20px; }
@@ -359,4 +369,8 @@ pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: norm
   .of-3:not(.large) > :first-child a { display: contents; }
   .of-3:not(.large) > :first-child img { grid-row: 1 / 3; }
   .of-3:not(.large) > :first-child :is(h2, h3, h4) { align-self: end; }
+}
+
+@media (max-width: 360px) {
+  .side-card .figure-card { display: block; }
 }
