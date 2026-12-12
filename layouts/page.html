@@ -7,14 +7,11 @@
       <p>{{ $collection.description }}</p>
     </header>
 
-    <ul class="directory-list">
+    <div class="figure-grid large of-{{ if eq (len $collection.projects) 4 }}2{{ else }}3{{ end }}">
       {{ range $collection.projects }}
-        <li>
-          <h2><a href="{{ .url }}">{{ .title }}</a></h2>
-          <p>{{ .description }}</p>
-        </li>
+        {{ partial "figure-card.html" (dict "item" . "text" .description "level" "h2") }}
       {{ end }}
-    </ul>
+    </div>
   {{ else }}
     {{ .Content }}
   {{ end }}

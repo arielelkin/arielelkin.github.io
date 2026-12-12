@@ -1,26 +1,70 @@
 {{ define "main" }}
-<header class="directory-heading">
-  <h1>Ariel Elkin</h1>
-  <p>I develop software for iOS and macOS and build interactive projects about geometry, tiling, and colour.</p>
+{{ $home := hugo.Data.home }}
+<header class="intro">
+  <h1>Ariel<br> Elkin</h1>
+  <p><a href="#projects"><img src="/images/figures/projects.svg" alt="">Projects</a> about geometry, tiling and colour. <a href="#software"><img src="/images/figures/software.svg" alt="">Software</a> for music, art and comedy. <a href="#writing"><img src="/images/figures/writing.svg" alt="">Articles</a> and <a href="#talks"><img src="/images/figures/talks.svg" alt="">talks</a> about how it all works.</p>
 </header>
 
-<section aria-labelledby="selected-projects">
-  <div class="section-heading">
-    <h2 id="selected-projects">Selected projects</h2>
-    <a href="/projects/">Explore all collections</a>
-  </div>
-  <div class="project-grid">
-    {{ range hugo.Data.projects }}
-      {{ $project := index .projects 0 }}
-      <article class="project-card">
-        <a class="project-cover" href="{{ $project.url }}">
-          <img src="{{ .image }}" alt="{{ .image_alt }}" width="800" height="500">
-          <h3>{{ $project.title }}</h3>
-        </a>
-        <p>{{ $project.description }}</p>
-        <a class="collection-link" href="/projects/{{ .id }}/">{{ .title }}</a>
-      </article>
+<section class="home-section" id="projects" aria-labelledby="projects-title">
+  <header class="section-intro">
+    <a class="section-title" href="/projects/"><img src="/images/figures/projects.svg" alt="" width="56" height="56"><h2 id="projects-title">Projects</h2></a>
+    <p class="blurb">Interactive experiments and tools for exploring patterns, forms, and colour.</p>
+  </header>
+  {{ range hugo.Data.projects }}
+    {{ $count := len .projects }}
+    <div class="span-{{ $count }}">
+      <h3 class="label"><a href="/projects/{{ .id }}/">{{ .title }}</a></h3>
+      <div class="figure-grid of-{{ $count }}">
+        {{ range .projects }}
+          {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h4") }}
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+</section>
+
+<section class="home-section" id="software" aria-labelledby="software-title">
+  <header class="section-intro">
+    <a class="section-title" href="/software/"><img src="/images/figures/software.svg" alt="" width="56" height="56"><h2 id="software-title">Software</h2></a>
+    <p class="blurb">Apps for music, museums, shops and science, and open-source libraries that other apps are built on.</p>
+  </header>
+  <div class="span-2 side-card">
+    {{ range $home.software.featured }}
+      {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h3") }}
     {{ end }}
   </div>
+  <div class="span-4">
+    <h3 class="label">Apps I worked on</h3>
+    <ul class="name-grid">
+      {{ range $home.software.apps }}
+        <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }}</p></li>
+      {{ end }}
+    </ul>
+  </div>
 </section>
+
+<section class="home-section" id="writing" aria-labelledby="writing-title">
+  <header class="section-intro">
+    <a class="section-title" href="/writing-talks/"><img src="/images/figures/writing.svg" alt="" width="56" height="56"><h2 id="writing-title">Writing &amp; Talks</h2></a>
+    <p class="blurb">On iOS development, audio, software ethics, and what happens to your files when you die.</p>
+  </header>
+  <div class="span-3 figure-grid of-3">
+    {{ range $home.writing.featured }}
+      {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h3") }}
+    {{ end }}
+  </div>
+  <div class="span-3 talks" id="talks">
+    <h3 class="label">Talks</h3>
+    {{ partial "entry-list.html" $home.writing.talks }}
+  </div>
+  <div class="span-6">
+    <h3 class="label">More writing</h3>
+    <ul class="name-grid of-4">
+      {{ range $home.writing.articles }}
+        <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }} <span class="year">{{ .year }}</span></p></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
 {{ end }}

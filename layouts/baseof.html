@@ -7,17 +7,22 @@
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="stylesheet" href="/css/main.css">
+  <link rel="preload" href="/fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
+  {{ if .Params.legacy }}<link rel="stylesheet" href="/css/syntax.css">{{ end }}
 </head>
 <body>
   {{ partial "site-header.html" . }}
   {{ partial "analytics.html" . }}
-  <main class="page-content{{ if not .Params.legacy }} directory{{ end }}">
-    <div class="wrapper">
-      {{ block "main" . }}{{ .Content }}{{ end }}
+  {{ if .IsHome }}
+    <main class="wrapper">{{ block "main" . }}{{ .Content }}{{ end }}</main>
+  {{ else }}
+    <div class="wrapper inner">
+      {{ partial "section-mark.html" . }}
+      <main class="inner-content">{{ template "main" . }}</main>
     </div>
-  </main>
+  {{ end }}
   {{ partial "site-footer.html" . }}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"302b5c4c251147f1b01a721227257c2f"}'></script>
 </body>

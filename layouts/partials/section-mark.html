@@ -1,0 +1,10 @@
+{{/* The figure that stands for the current section in the homepage introduction. */}}
+<div class="section-mark">
+  {{ with .Params.nav_section }}
+    {{ if ne . "about" }}
+      {{ range where hugo.Data.navigation "section" . }}
+        <a href="{{ .url }}"><img src="/images/figures/{{ .section }}.svg" alt="{{ .title }}" width="68" height="68"></a>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+</div>

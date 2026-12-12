@@ -1,0 +1,8 @@
+{{/* item: title, url, figure, and optional year. text: description. level: heading tag, such as "h3". */}}
+<article class="figure-card">
+  <a href="{{ .item.url }}">
+    <img src="/images/figures/{{ .item.figure }}.svg" alt="" width="100" height="100">
+    {{ printf "<%s>%s</%s>" .level (htmlEscape .item.title) .level | safeHTML }}
+  </a>
+  <p>{{ .text }}{{ with .item.year }} <span class="year">{{ . }}</span>{{ end }}</p>
+</article>
