@@ -1,7 +1,4 @@
-Copyright 2012 The Libre Caslon Display Authors (https://github.com/impallari/Libre-Caslon-Display)
-Copyright 2018 The Libre Caslon Text Project Authors (https://github.com/thundernixon/Libre-Caslon)
-
-Files: libre-caslon-display.woff2 (Libre Caslon Display); libre-caslon-text.woff2, libre-caslon-text-italic.woff2, libre-caslon-text-bold.woff2 (Libre Caslon Text).
+Copyright 2024 The Platypi Project Authors (https://github.com/d-sargent/platypi)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

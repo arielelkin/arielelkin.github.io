@@ -1,18 +1,16 @@
 {{ define "main" }}
 {{ $home := hugo.Data.home }}
-<header class="intro">
+<header class="intro" data-ground-below>
   <h1>Ariel<br> Elkin</h1>
   <p><a href="#projects"><img src="/images/figures/projects.svg" alt="">Projects</a> about geometry, tiling and colour. <a href="#software"><img src="/images/figures/software.svg" alt="">Software</a> for music, art and comedy. <a href="#writing"><img src="/images/figures/writing.svg" alt="">Articles</a> and <a href="#talks"><img src="/images/figures/talks.svg" alt="">talks</a> about how it all works.</p>
 </header>
 
 <section class="home-section" id="projects" aria-labelledby="projects-title">
-  <header class="section-intro">
-    <a class="section-title" href="/projects/"><img src="/images/figures/projects.svg" alt="" width="56" height="56"><h2 id="projects-title">Projects</h2></a>
-  </header>
-  <div class="tiles span-6" data-tiling="rhomb">
+  <h2 class="section-title" id="projects-title" data-clear><a href="/projects/">Projects</a></h2>
+  <div class="groups" data-stone="red">
     {{ range hugo.Data.projects }}
       {{ $count := len .projects }}
-      <div class="tile span-{{ $count }}">
+      <div class="group holds-{{ $count }}">
         <h3 class="label"><a href="/projects/{{ .id }}/">{{ .title }}</a></h3>
         <div class="figure-grid of-{{ $count }}">
           {{ range .projects }}
@@ -25,50 +23,41 @@
 </section>
 
 <section class="home-section" id="software" aria-labelledby="software-title">
-  <header class="section-intro">
-    <a class="section-title" href="/software/"><img src="/images/figures/software.svg" alt="" width="56" height="56"><h2 id="software-title">Software</h2></a>
-  </header>
-  <div class="tiles span-6" data-tiling="wave">
-    <div class="tile span-2 side-card">
-      {{ range $home.software.featured }}
-        {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h3") }}
-      {{ end }}
-    </div>
-    <div class="tile span-4">
-      <h3 class="label">Apps I worked on</h3>
-      <ul class="name-grid">
-        {{ range $home.software.apps }}
-          <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }}</p></li>
+  <h2 class="section-title" id="software-title" data-clear><a href="/software/">Software</a></h2>
+  <div class="groups" data-stone="yellow">
+    <div class="group holds-1">
+      <h3 class="label"><a href="/open-source.html">Open source</a></h3>
+      <div class="figure-grid">
+        {{ range $home.software.featured }}
+          {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h4") }}
         {{ end }}
-      </ul>
+      </div>
+      {{ partial "see-all.html" (dict "page" "/open-source" "each" "<h2 id=" "shown" (len $home.software.featured) "what" "open-source projects") }}
+    </div>
+    <div class="group holds-4">
+      <h3 class="label"><a href="/apps/">Apps I worked on</a></h3>
+      {{ partial "name-grid.html" (dict "items" $home.software.apps "columns" 3) }}
+      {{ partial "see-all.html" (dict "page" "/apps" "each" "<h2 id=" "shown" (len $home.software.apps) "what" "apps") }}
     </div>
   </div>
 </section>
 
 <section class="home-section" id="writing" aria-labelledby="writing-title">
-  <header class="section-intro">
-    <a class="section-title" href="/writing-talks/"><img src="/images/figures/writing.svg" alt="" width="56" height="56"><h2 id="writing-title">Writing &amp; Talks</h2></a>
-  </header>
-  <div class="tiles span-6" data-tiling="scallop">
-    <div class="tile span-3">
-      <h3 class="label">Articles</h3>
+  <h2 class="section-title" id="writing-title" data-clear><a href="/writing-talks/">Writing &amp; Talks</a></h2>
+  <div class="groups" data-stone="blue">
+    <div class="group holds-3">
+      <h3 class="label"><a href="/articles/">Articles</a></h3>
       <div class="figure-grid of-3">
         {{ range $home.writing.featured }}
           {{ partial "figure-card.html" (dict "item" . "text" .summary "level" "h4") }}
         {{ end }}
       </div>
+      {{ partial "see-all.html" (dict "page" "/articles" "each" "<li>" "shown" (len $home.writing.featured) "what" "pieces of writing") }}
     </div>
-    <div class="tile span-3 talks" id="talks">
-      <h3 class="label">Talks</h3>
-      {{ partial "entry-list.html" $home.writing.talks }}
-    </div>
-    <div class="tile span-6">
-      <h3 class="label">More writing</h3>
-      <ul class="name-grid of-4">
-        {{ range $home.writing.articles }}
-          <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }} <span class="year">{{ .year }}</span></p></li>
-        {{ end }}
-      </ul>
+    <div class="group holds-3" id="talks">
+      <h3 class="label"><a href="/talks.html">Talks</a></h3>
+      {{ partial "name-grid.html" (dict "items" $home.writing.talks "columns" 3) }}
+      {{ partial "see-all.html" (dict "page" "/talks" "each" "<li>" "shown" (len $home.writing.talks) "what" "talks and workshops") }}
     </div>
   </div>
 </section>

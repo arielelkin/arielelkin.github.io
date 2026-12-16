@@ -1,29 +1,18 @@
-/* After Oliver Byrne's 1847 edition of Euclid: primary colours, Caslon, and
+/* After Oliver Byrne's 1847 edition of Euclid: primary colours and
    figures that stand in for words. Pages share a six-column grid. */
 
 @font-face {
-  font-family: "Libre Caslon Display";
-  src: url("/fonts/libre-caslon-display.woff2") format("woff2");
+  font-family: "Platypi";
+  src: url("/fonts/platypi.woff2") format("woff2");
+  font-weight: 300 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Libre Caslon Text";
-  src: url("/fonts/libre-caslon-text.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Libre Caslon Text";
-  src: url("/fonts/libre-caslon-text-italic.woff2") format("woff2");
+  font-family: "Platypi";
+  src: url("/fonts/platypi-italic.woff2") format("woff2");
+  font-weight: 300 800;
   font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Libre Caslon Text";
-  src: url("/fonts/libre-caslon-text-bold.woff2") format("woff2");
-  font-weight: 700;
   font-display: swap;
 }
 
@@ -35,8 +24,7 @@
   --red: #d42a1e;
   --blue: #1d5a9c;
   --yellow: #f2b211;
-  --display: "Libre Caslon Display", Georgia, serif;
-  --text: "Libre Caslon Text", Georgia, serif;
+  --text: "Platypi", Georgia, serif;
   --gap: 28px;
   color-scheme: light;
 }
@@ -95,7 +83,7 @@ body { padding-bottom: 120px; }
 
 /* Homepage */
 
-.intro, .home-section {
+.intro {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 44px var(--gap);
@@ -105,14 +93,15 @@ body { padding-bottom: 120px; }
 
 .intro h1 {
   grid-column: span 2;
-  font: 400 clamp(5.4rem, 9.7vw, 7.75rem)/0.86 var(--display);
-  letter-spacing: -0.025em;
+  font: 800 clamp(4.4rem, 7.75vw, 6.2rem)/0.96 var(--text);
+  letter-spacing: -0.035em;
 }
 
 .intro p {
   grid-column: span 4;
   margin-top: -6px;
-  font: 400 clamp(2.05rem, 3.7vw, 2.95rem)/1.28 var(--display);
+  font: 400 clamp(1.75rem, 3.15vw, 2.5rem)/1.34 var(--text);
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
@@ -131,71 +120,57 @@ body { padding-bottom: 120px; }
   vertical-align: -0.13em;
 }
 
-.home-section { padding-top: 160px; }
+.home-section { padding-top: 150px; }
 
-/* Groups are laid as tiles of one tiling. Without scripts the ink showing
-   through the gaps draws their shared edges; tilings.js redraws them as
-   rhombic, wavy or scalloped lines. */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 2px;
-  border: 2px solid var(--ink);
-  background: var(--ink);
+.section-title {
+  width: fit-content;
+  margin: 0 auto 84px;
+  font: 800 3rem/1 var(--text);
+  letter-spacing: -0.03em;
+  text-align: center;
 }
 
-.tile { min-width: 0; padding: 26px 26px 34px; background: var(--paper); }
-.tile .label { margin-bottom: 18px; }
-.inner-content .tiles { grid-template-columns: minmax(0, 1fr); }
+.section-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 
-.tiling .tiles { gap: 0; border: 0; background: none; }
-.tiling .tile { padding: 36px clamp(36px, 4vw, 52px) 46px; background: none; }
-.tiling-lines { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; }
-
-.section-intro {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px var(--gap);
-  align-items: end;
+/* Each group is a clearing in a mosaic, one to a line. mosaic.js lays the
+   stones around it; without scripts a plain rounded outline stands in. */
+.groups {
+  --stone: var(--red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 92px;
 }
 
-.section-title { grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 18px; }
-.section-title img { flex: none; }
+.groups[data-stone="yellow"] { --stone: var(--yellow); }
+.groups[data-stone="blue"] { --stone: var(--blue); }
 
-.section-title h2 {
-  font: 400 3.125rem/1 var(--display);
-  letter-spacing: -0.015em;
+.group {
+  width: 100%;
+  padding: 52px 84px 64px;
+  border: 3px solid var(--stone);
+  border-radius: 90px;
+  text-align: center;
 }
 
-a.section-title:hover h2 { color: var(--blue); }
-a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.mosaic-on .group { border-color: transparent; }
+.mosaic { position: absolute; top: 0; left: 0; z-index: -1; pointer-events: none; }
+@media print { .mosaic { display: none; } .mosaic-on .group { border-color: var(--stone); } }
 
-.span-2 { grid-column: span 2; }
-.span-3 { grid-column: span 3; }
-.span-4 { grid-column: span 4; }
-.span-6 { grid-column: 1 / -1; }
+.holds-1 { max-width: 420px; }
+.holds-2 { max-width: 600px; }
+.holds-3 { max-width: 800px; }
+.holds-4 { max-width: 980px; }
+.group .label { margin-bottom: 22px; font-size: 1.375rem; }
+.group .label a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
-.side-card .figure-card a { display: contents; }
-.side-card .figure-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 var(--gap);
-  align-items: start;
-}
-.side-card .figure-card img { grid-row: 1 / 3; }
-.side-card .figure-card h3 { margin-top: 0; }
-
-.name-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px var(--gap);
-}
-.name-grid.of-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.name-grid a { line-height: 1.3; overflow-wrap: break-word; }
+.name-grid { list-style: none; display: grid; gap: 26px var(--gap); }
+.name-grid a { font-weight: 500; line-height: 1.3; overflow-wrap: break-word; }
 .figure-card p, .name-grid p { hyphens: auto; overflow-wrap: break-word; }
 .name-grid p { margin-top: 4px; color: var(--muted); font-size: 0.90625rem; line-height: 1.45; }
+
+.see-all { margin-top: 30px; }
+.see-all a { display: inline-block; padding: 4px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--stone); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
 
 .links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 16px; }
 
@@ -205,27 +180,15 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
   text-underline-offset: 0.22em;
 }
 
-.label { margin-bottom: 14px; font-size: 1.1875rem; font-style: italic; }
+.label { margin-bottom: 14px; font-size: 1.1875rem; font-weight: 600; }
 .bio { max-width: 62ch; font-size: 1.1875rem; }
 .bio p + p { margin-top: 14px; }
 
-.entry-list { list-style: none; }
-
-.entry-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 15px;
-  line-height: 1.35;
-}
-
-.entry-list p, .figure-card p, .year {
+.figure-card p, .year {
   color: var(--muted);
   font-size: 0.90625rem;
   line-height: 1.45;
 }
-
-.entry-list p { margin-top: 2px; }
 
 /* Figures */
 
@@ -238,7 +201,7 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 
 .figure-card h2, .figure-card h3, .figure-card h4 {
   margin: 13px 0 4px;
-  font: 400 1.1875rem/1.25 var(--text);
+  font: 500 1.125rem/1.25 var(--text);
   /* Long one-word names break (Inventaudrico carries a soft hyphen) rather than spill out of the card. */
   hyphens: manual;
   overflow-wrap: break-word;
@@ -265,7 +228,7 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 .directory-heading { margin-bottom: 52px; }
 
 .directory-heading h1, .post-title {
-  font: 400 clamp(2.9rem, 6vw, 4.75rem)/0.98 var(--display);
+  font: 800 clamp(2.3rem, 4.8vw, 3.75rem)/1.04 var(--text);
   letter-spacing: -0.02em;
   overflow-wrap: break-word;
 }
@@ -273,7 +236,8 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 .directory-heading p { max-width: 50ch; margin-top: 18px; font-size: 1.1875rem; }
 .breadcrumb { margin-bottom: 14px; }
 
-.collection h2, .directory-list h2 { font: 400 2.1rem/1.1 var(--display); }
+.collection h2 { font: 600 1.5rem/1.2 var(--text); }
+.directory-list h2 { font: 700 1.7rem/1.15 var(--text); }
 .collection > p { max-width: 58ch; margin: 8px 0 24px; }
 
 .directory-list { list-style: none; }
@@ -297,9 +261,9 @@ a.section-title:hover h2, a.section-title:focus-visible h2 { text-decoration: un
 .post-content li > :is(ul, ol) { margin: 0.4em 0 0; }
 .post-content li::marker { color: var(--red); }
 
-.post-content h1 { margin: 2em 0 0.5em; font: 400 2.6rem/1.08 var(--display); }
-.post-content h2 { margin: 2em 0 0.5em; font: 400 2.1rem/1.12 var(--display); }
-.post-content h3 { margin: 1.8em 0 0.5em; font: 400 1.5rem/1.25 var(--text); }
+.post-content h1 { margin: 2em 0 0.5em; font: 700 2.1rem/1.15 var(--text); }
+.post-content h2 { margin: 2em 0 0.5em; font: 700 1.7rem/1.2 var(--text); }
+.post-content h3 { margin: 1.8em 0 0.5em; font: 600 1.3rem/1.25 var(--text); }
 .post-content :is(h4, h5, h6) { margin: 1.6em 0 0.4em; font: italic 400 1.2rem/1.3 var(--text); }
 .post-content > :first-child { margin-top: 0; }
 
@@ -321,54 +285,41 @@ code { padding: 0.1em 0.3em; background: var(--tint); font-size: 0.84em; overflo
 pre { padding: 18px 20px; background: var(--tint); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; }
 pre code { padding: 0; background: none; font-size: inherit; overflow-wrap: normal; }
 
-/* Below this width a tile squeezed into a third of the page breaks its names, so each gets a full row. */
-@media (max-width: 1100px) {
-  .tiles > .tile { grid-column: 1 / -1; }
-}
-
 /* Stacked layout */
 
 @media (max-width: 900px) {
   .site-header { padding-block: 22px; }
   .site-nav { gap: 6px 20px; }
-  .intro, .home-section, .inner { display: block; }
+  .intro, .inner { display: block; }
   .intro { padding-top: 40px; }
   .intro p { margin-top: 30px; }
   .home-section { padding-top: 112px; }
-  .tiles { display: block; }
-  .tile + .tile { border-top: 2px solid var(--ink); }
-  .tile { padding: 22px 18px 28px; }
-  .tiling .tile + .tile { border-top: 0; }
-  .tiling .tile { padding: 28px 26px 32px; }
-  .home-section > * + * { margin-top: 36px; }
-  .section-intro { display: block; }
-  .section-title h2 { font-size: 2.75rem; }
-  .section-title img { width: 48px; height: 48px; }
-  .name-grid, .name-grid.of-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-title { margin-bottom: 64px; font-size: 2.6rem; }
+  .group { padding: 48px 56px 58px; }
   .inner { padding-top: 32px; }
   .section-mark img { width: 52px; height: 52px; margin-bottom: 18px; }
   .directory-heading { margin-bottom: 36px; }
 }
 
 @media (max-width: 600px) {
-  .name-grid.of-4 { grid-template-columns: minmax(0, 1fr); }
+  .home-section { padding-top: 84px; }
+  .section-title { margin-bottom: 44px; font-size: 2.25rem; }
+  .groups { gap: 52px; }
+  .group { padding: 44px 30px 50px; border-radius: 60px; }
   .site-nav { gap: 6px 16px; font-size: 0.9375rem; }
   .of-3, .of-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .name-grid.of-3, .name-grid.of-4 { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .figure-grid { gap: 26px 20px; }
   .large { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 
   /* In a group of three, the first figure sits beside its text so none is left alone. */
-  .of-3:not(.large) > :first-child {
+  .figure-grid.of-3:not(.large) > :first-child {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 20px;
   }
-  .of-3:not(.large) > :first-child a { display: contents; }
-  .of-3:not(.large) > :first-child img { grid-row: 1 / 3; }
-  .of-3:not(.large) > :first-child :is(h2, h3, h4) { align-self: end; }
-}
-
-@media (max-width: 360px) {
-  .side-card .figure-card { display: block; }
+  .figure-grid.of-3:not(.large) > :first-child a { display: contents; }
+  .figure-grid.of-3:not(.large) > :first-child img { grid-row: 1 / 3; }
+  .figure-grid.of-3:not(.large) > :first-child :is(h2, h3, h4) { align-self: end; }
 }

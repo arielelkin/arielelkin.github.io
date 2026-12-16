@@ -42,23 +42,6 @@ writing:
       figure: mandolin
       summary: Build a playable instrument app from two open-source audio libraries.
       year: 2013
-  articles:
-    - title: "OBSOLETEMEAT: Human Software Engineer Deprecation Notice"
-      url: https://obsoletemeat.github.io/
-      summary: A formal notice retiring the human software engineer.
-      year: 2025
-    - title: The Software Ethics Casebook
-      url: https://software-ethics-casebook.github.io/
-      summary: Ethical issues in software, collected case by case.
-      year: 2018
-    - title: Why I’m not a React Native Developer
-      url: /articles/why-im-not-a-react-native-developer.html
-      summary: React Native compared with Swift.
-      year: 2016
-    - title: Your Online Music Service
-      url: /articles/easily-sync-and-stream-your-entire-music-collection-using-docker.html
-      summary: Sync and stream your collection with Docker.
-      year: 2016
   talks:
     - title: Myths of Software Engineering Ethics
       url: https://www.slideshare.net/arielelkin/software-engineering-ethics-myths

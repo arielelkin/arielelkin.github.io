@@ -1,0 +1,6 @@
+{{/* items: title, url, summary and optional year. columns: 3 or 4. */}}
+<ul class="name-grid of-{{ .columns }}">
+  {{ range .items }}
+    <li><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }}{{ with .year }} <span class="year">{{ . }}</span>{{ end }}</p></li>
+  {{ end }}
+</ul>

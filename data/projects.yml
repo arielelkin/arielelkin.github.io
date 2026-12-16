@@ -36,6 +36,11 @@
       description: Point your camera at anything and hear a short passage about it, written and read aloud on the spot.
       summary: You always wanted a narrator for your life.
       figure: mcgee
+    - title: Arieldorado
+      url: https://arieldorado.arivibes.com/
+      description: A searchable street map of a city that doesn’t exist, with its own metro, beaches, and mountains.
+      summary: An exercise in cartographic narcissism.
+      figure: arieldorado
 - id: geometric-forms
   title: Mathematical art
   description: Experiment with three-dimensional forms, fullerene structures, and the regions that emerge where curves overlap.

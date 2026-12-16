@@ -1,8 +1,0 @@
-<ul class="entry-list">
-  {{ range . }}
-    <li>
-      <div><a href="{{ .url }}">{{ .title }}</a><p>{{ .summary }}</p></div>
-      {{ with .year }}<span class="year">{{ . }}</span>{{ end }}
-    </li>
-  {{ end }}
-</ul>

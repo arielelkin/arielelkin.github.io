@@ -1,0 +1,6 @@
+{{/* Closing line of a homepage group that shows only some of a page's items.
+     page: the full list. each: pattern matching one item in it. shown: how many the group has. what: their name. */}}
+{{ $page := site.GetPage .page }}
+{{ $total := len (findRE .each $page.RawContent) }}
+{{ if not $total }}{{ errorf "see-all: no items found on %s" .page }}{{ end }}
+{{ if gt $total .shown }}<p class="see-all"><a href="{{ $page.RelPermalink }}">All {{ $total }} {{ .what }}<span aria-hidden="true"> →</span></a></p>{{ end }}
