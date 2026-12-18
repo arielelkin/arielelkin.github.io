@@ -1,9 +1,14 @@
 [tools]
 "hugo-extended" = "0.162.0"
+lychee = "0.24.2"
 
 [tasks.build]
 description = "Build the production site"
 run = "hugo --environment production --cleanDestinationDir --panicOnWarning"
+
+[tasks.check-links]
+description = "Check links in the built Projects directory"
+run = 'lychee --no-progress --root-dir "$PWD/public" --timeout 15 --max-retries 2 public/projects/index.html'
 
 [tasks.serve-site]
 description = "Preview the site locally"
