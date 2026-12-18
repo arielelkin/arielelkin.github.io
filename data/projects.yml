@@ -2,8 +2,8 @@
   title: Tiling & symmetry
   description: Explore how shapes repeat, how symmetry shows up in patterns, and how order can emerge without repetition.
   projects:
-    - title: AriSearch
-      url: https://arisearch.arivibes.com/
+    - title: The Zweistein Project
+      url: https://zweistein.arivies.com/
       description: Browse repeating tilings discovered during a search for an aperiodic pair of convex shapes.
       summary: Repeating tilings found while searching for an aperiodic pair.
       figure: arisearch
