@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#161616" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="shell">
+      <path d="M3 53Q42 -2 96 42L88 46Q49 22 14 55Z" fill="#faf7ed" stroke-width="1.6"/>
+      <path d="M10 54Q46 1 92 44Q46 15 14 55Z" fill="#f2b211"/>
+      <path d="M14 54Q47 11 89 45L85 48Z" fill="#3697c7" stroke-width="1.4"/>
+      <path d="M31 52C31 26 65 21 70 48Z" fill="#faf7ed" stroke-width="1.5"/>
+      <path d="M21 53L24 44M27 52L30 39M35 51L37 35M42 50L43 32M50 50L50 31M58 49L57 31M66 49L64 32M73 48L71 34M80 47L78 38" stroke-width="1.1"/>
+      <path d="M13 55Q48 6 90 45L87 47Q47 15 17 55Z" fill="#faf7ed" stroke-width="1.2"/>
+      <path d="M4 54L93 44L85 49L14 57Z" fill="#faf7ed" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <g transform="rotate(-5 50 50)">
+    <path d="M1 57L90 42L99 50L76 72L26 81L3 68Z" fill="#65c8d4" stroke="none"/>
+    <use href="#shell" transform="translate(0 110) matrix(1 -.22 0 -1 0 0)" opacity=".55"/>
+    <use href="#shell"/>
+    <path d="M11 63L31 61M60 57L84 54M38 71L62 68M67 64L79 62M25 67L36 66" stroke="#faf7ed" stroke-width="1.8"/>
+  </g>
+</svg>

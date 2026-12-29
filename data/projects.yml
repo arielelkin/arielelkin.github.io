@@ -45,6 +45,11 @@
   title: Mathematical art
   description: Experiment with three-dimensional forms, fullerene structures, and the regions that emerge where curves overlap.
   projects:
+    - title: Ciutat
+      url: https://ciutat.arivibes.com/
+      description: Fly over València’s City of Arts and Sciences, then zoom in to see the broken ceramic tiles that make up the trencadís.
+      summary: Fly through València’s City of Arts and Sciences in 3D.
+      figure: ciutat
     - title: Hartelier
       url: https://hartelier.arivibes.com/
       description: Shape a three-dimensional form, inspect its wireframe, and export an STL model.
@@ -66,7 +71,7 @@
   projects:
     - title: Inventaudrico
       break_after: Invent
-      url: https://inventaudrico.arivibes.com/
+      url: https://hidraulicos.espigola.com/
       description: Compose mosaics with cement tiles from a real inventory.
       summary: Mosaics from a real inventory of cement tiles.
       figure: inventaudrico
