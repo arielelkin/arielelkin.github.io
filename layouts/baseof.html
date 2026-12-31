@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if or .IsHome .Params.legacy }}{{ .Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+  {{ if eq .Kind "404" }}
+  <meta name="robots" content="noindex">
+  {{ else }}
   <link rel="canonical" href="{{ .Permalink }}">
+  {{ end }}
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preload" href="/fonts/platypi.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">

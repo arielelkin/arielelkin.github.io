@@ -2,6 +2,7 @@ baseURL = 'https://arivibes.com/'
 locale = 'en'
 title = 'Ariel Elkin'
 disableKinds = ['taxonomy', 'term', 'rss']
+enableRobotsTXT = true
 
 [security]
 # Existing articles and pages are stored as checked-in HTML.
